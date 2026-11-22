@@ -5,12 +5,13 @@ import { useLanguage } from "../LanguageContext";
 import PageCredit from "../components/PageCredit";
 import UniversalTopBar from "../components/UniversalTopBar";
 import { getBriefFocusHub } from "../lib/briefFocus";
+import { supabase } from "../lib/supabaseClients";
 import AuContextSection from "../components/AuContextSection";
 import AuCommissionArchive from "../components/AuCommissionArchive";
 import AuChapterNavigation from "../components/AuChapterNavigation";
 import auBackgroundVideo from "../../assets/au1-background-small.m4v?url";
 
-import { getAuEntries, localizeAuEntry, matchesAu, type AuEntry, type AuRow } from "../lib/auEntries";
+import { getAuEntries, getAuReferenceFromPath, localizeAuEntry, matchesAu, type AuEntry, type AuRow } from "../lib/auEntries";
 
 type DustSpec = {
   left: string;
@@ -39,6 +40,7 @@ const translations = {
       "\"...mirror symmetry implies that the masses and couplings of the particles in the mirror sector are exactly the same as the corresponding ones in the ordinary sector... it is an exact, unbroken symmetry of the theory.\"",
     citation: "R. Foot, 2004",
     jumpLabel: "Jump to an AU",
+    archiveHeading: "Them in this universe",
     loading: "Loading...",
     loadError: "Could not load the AU archive.",
     retry: "Try again",
@@ -51,6 +53,7 @@ const translations = {
       "\"...lý thuyết đối xứng gương cho rằng mọi hạt tồn tại trong thế giới phản chiếu đều mang cùng một khối lượng và bản chất như phiên bản của chúng ở thế giới thông thường... một sự đối xứng hoàn hảo không thể phá vỡ.\"",
     citation: "R. Foot, 2004",
     jumpLabel: "Đi tới AU",
+    archiveHeading: "Họ trong AU nì",
     loading: "Loading...",
     loadError: "Không thể tải kho AU.",
     retry: "Thử lại",
@@ -76,26 +79,32 @@ export default function AuArchive() {
   const [loadError, setLoadError] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [expandedDesignAuId, setExpandedDesignAuId] = useState<string | null>(null);
+  const [focusContext, setFocusContext] = useState<{ ideaId: string; auReference: string | null } | null>(null);
   const auEntries = useMemo(() => auRows.map((row) => localizeAuEntry(row, language)), [auRows, language]);
   const archiveRef = useRef<HTMLElement | null>(null);
   const t = translations[language] || translations.en;
+  const focusContextReady = !focusIdeaId || focusContext?.ideaId === focusIdeaId;
+  const focusedAuEntry = focusContextReady && focusIdeaId && focusContext?.auReference
+    ? auEntries.find((entry) => matchesAu(entry, focusContext.auReference!))
+    : null;
   const activeAuEntry = requestedAu
-    ? auEntries.find((entry) => matchesAu(entry, requestedAu))
+    ? auEntries.find((entry) => matchesAu(entry, requestedAu) && (!focusIdeaId || entry.id === focusedAuEntry?.id))
     : null;
   const showWelcome = !activeAuEntry;
   const showChapterNavigation = (activeAuEntry?.contextSections.length ?? 0) >= 3;
   const chapters = useMemo(() => activeAuEntry ? [
     ...activeAuEntry.contextSections.map((section) => ({ id: `au-context-${section.id}`, label: section.navLabel })),
     ...(activeAuEntry.hasAlternativeDesign ? [{ id: "au-design", label: "Design" }] : []),
-    { id: "au-commissions", label: activeAuEntry.commissions.length > 0 ? "Archive" : language === "vi" ? "Chưa có gì để xem" : "Nothing to show yet" },
+    { id: "au-commissions", label: "GLIMPSES" },
   ] : [], [activeAuEntry, language]);
-  const requestedAuMissing = Boolean(requestedAu && !activeAuEntry);
+  const requestedAuMissing = Boolean((requestedAu || focusIdeaId) && !activeAuEntry);
   const visibleDesignCount = activeAuEntry
     ? expandedDesignAuId === activeAuEntry.id
       ? activeAuEntry.designImages.length
       : Math.min(2, activeAuEntry.designImages.length)
     : 0;
-  const showIndexState = isLoading || loadError || requestedAuMissing || auEntries.length === 0;
+  const archiveLoading = (isLoading || !focusContextReady) && !loadError;
+  const showIndexState = archiveLoading || loadError || requestedAuMissing || auEntries.length === 0;
 
   const getAuHref = (entry: AuEntry) => {
     const search = new URLSearchParams(location.search);
@@ -104,7 +113,22 @@ export default function AuArchive() {
     const query = search.toString();
     return `/au/${encodeURIComponent(entry.slug)}${query ? `?${query}` : ""}${location.hash}`;
   };
-  const activeAuHref = activeAuEntry ? getAuHref(activeAuEntry) : null;
+  const destinationAuEntry = focusIdeaId ? focusedAuEntry : activeAuEntry;
+  const activeAuHref = destinationAuEntry ? getAuHref(destinationAuEntry) : null;
+
+  const renderIndexEntry = (entry: AuEntry) => {
+    const disabled = Boolean(focusIdeaId && entry.id !== focusedAuEntry?.id);
+    const className = `au-archive__index-link${activeAuEntry?.id === entry.id ? " is-active" : ""}${disabled ? " is-disabled" : ""}`;
+    const content = <>
+      <span className="au-archive__index-thumb" aria-hidden="true">
+        {entry.indexImage ? <img src={entry.indexImage} alt="" loading="lazy" /> : <span>{entry.code}</span>}
+      </span>
+      <span className="au-archive__index-name">{entry.shortTitle}</span>
+    </>;
+    return disabled
+      ? <span key={entry.id} className={className} role="link" aria-disabled="true">{content}</span>
+      : <Link key={entry.id} to={getAuHref(entry)} className={className}>{content}</Link>;
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -112,8 +136,22 @@ export default function AuArchive() {
       setIsLoading(true);
       setLoadError(false);
       try {
-        const rows = await getAuEntries();
-        if (!cancelled) setAuRows(rows);
+        const [rows, focusResult] = await Promise.all([
+          getAuEntries(),
+          focusIdeaId
+            ? supabase.from("commission_ideas").select("au_path").eq("id", focusIdeaId).maybeSingle<{ au_path: string | null }>()
+            : Promise.resolve(null),
+        ]);
+        if (focusResult?.error) throw new Error(focusResult.error.message);
+        if (!cancelled) {
+          setAuRows(rows);
+          setFocusContext(focusIdeaId ? {
+            ideaId: focusIdeaId,
+            auReference: focusResult?.data?.au_path
+              ? getAuReferenceFromPath(focusResult.data.au_path, window.location.origin)
+              : null,
+          } : null);
+        }
       } catch (error) {
         console.error("Could not load AU archive:", error);
         if (!cancelled) setLoadError(true);
@@ -123,7 +161,7 @@ export default function AuArchive() {
     }
     void loadArchive();
     return () => { cancelled = true; };
-  }, [loadAttempt]);
+  }, [loadAttempt, focusIdeaId]);
 
   useEffect(() => {
     if (activeAuHref && activeAuHref !== `${location.pathname}${location.search}${location.hash}`) {
@@ -200,11 +238,11 @@ export default function AuArchive() {
             </div>
           </div>
 
-          <nav className={`au-archive__index${showIndexState ? " au-archive__index--state" : ""} portal-fade-up portal-fade-up--choices`} aria-label={t.jumpLabel} aria-busy={isLoading}>
+          <nav className={`au-archive__index${showIndexState ? " au-archive__index--state" : ""} portal-fade-up portal-fade-up--choices`} aria-label={t.jumpLabel} aria-busy={archiveLoading}>
             {showIndexState && (
-              <div className={`au-archive__load-state${isLoading ? " au-archive__load-state--loading" : ""}`} role={loadError ? "alert" : "status"}>
+              <div className={`au-archive__load-state${archiveLoading ? " au-archive__load-state--loading" : ""}`} role={loadError ? "alert" : "status"}>
                 <span>
-                  {isLoading ? t.loading : loadError ? t.loadError : requestedAuMissing ? t.unavailable : t.noAus}
+                  {archiveLoading ? t.loading : loadError ? t.loadError : requestedAuMissing ? t.unavailable : t.noAus}
                 </span>
                 {loadError && (
                   <button type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
@@ -213,18 +251,7 @@ export default function AuArchive() {
                 )}
               </div>
             )}
-            {!showIndexState && auEntries.map((entry) => {
-              const coverImage = entry.indexImage;
-
-              return (
-                <Link key={entry.id} to={getAuHref(entry)} className="au-archive__index-link">
-                  <span className="au-archive__index-thumb" aria-hidden="true">
-                    {coverImage ? <img src={coverImage} alt="" loading="lazy" /> : <span>{entry.code}</span>}
-                  </span>
-                  <span className="au-archive__index-name">{entry.shortTitle}</span>
-                </Link>
-              );
-            })}
+            {!showIndexState && auEntries.map(renderIndexEntry)}
           </nav>
         </section>
       ) : null}
@@ -272,6 +299,7 @@ export default function AuArchive() {
                   key={activeAuEntry.id}
                   sectionId="au-commissions"
                   commissions={activeAuEntry.commissions}
+                  heading={activeAuEntry.commissions.length > 0 ? t.archiveHeading : undefined}
                   startSide={sectionSide(activeAuEntry.contextSections.length + (activeAuEntry.hasAlternativeDesign ? Math.max(1, visibleDesignCount) : 0))}
                 />
               </div>
@@ -283,22 +311,7 @@ export default function AuArchive() {
 
       {!showWelcome ? (
         <nav className="au-archive__index portal-fade-up portal-fade-up--choices" aria-label={t.jumpLabel}>
-          {auEntries.map((entry) => {
-            const coverImage = entry.indexImage;
-
-            return (
-              <Link
-                key={entry.id}
-                to={getAuHref(entry)}
-                className={`au-archive__index-link ${activeAuEntry?.id === entry.id ? "is-active" : ""}`}
-              >
-                <span className="au-archive__index-thumb" aria-hidden="true">
-                  {coverImage ? <img src={coverImage} alt="" loading="lazy" /> : <span>{entry.code}</span>}
-                </span>
-                <span className="au-archive__index-name">{entry.shortTitle}</span>
-              </Link>
-            );
-          })}
+          {auEntries.map(renderIndexEntry)}
         </nav>
       ) : null}
 

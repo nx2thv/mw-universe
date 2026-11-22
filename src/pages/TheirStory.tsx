@@ -663,11 +663,11 @@ export default function TheirStory() {
     () => [
       {
         id: "story-hero",
-        label: language === "vi" ? "Mở Đầu" : "Intro",
+        label: "Intro",
       },
       {
         id: "story-timeline",
-        label: language === "vi" ? "Timeline" : "Timeline",
+        label: "Timeline",
       },
       {
         id: "story-archive",
@@ -675,14 +675,14 @@ export default function TheirStory() {
       },
       {
         id: "story-public-sightings",
-        label: language === "vi" ? "MAGAZINE" : "MAGAZINE",
+        label: "MAGAZINE",
       },
       {
         id: "story-moments",
-        label: language === "vi" ? "Kho Ảnh" : "Gallery",
+        label: "Gallery",
       },
     ],
-    [language]
+    []
   );
   const activeChapterLabel =
     storyChapterItems.find((item) => item.id === activeChapterId)?.label ?? storyChapterItems[0]?.label ?? "Chapter";
@@ -695,6 +695,8 @@ export default function TheirStory() {
     if (!scrollRoot || !target) return;
 
     const getTargetTop = () => {
+      // Intro includes the panel's top padding below the fixed site header.
+      if (targetId === "story-hero") return 0;
       const rootRect = scrollRoot.getBoundingClientRect();
       const targetRect = target.getBoundingClientRect();
       return Math.max(0, targetRect.top - rootRect.top + scrollRoot.scrollTop);
@@ -706,9 +708,7 @@ export default function TheirStory() {
     });
 
     const correctAfterLayoutSettles = () => {
-      const rootRect = scrollRoot.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const delta = targetRect.top - rootRect.top;
+      const delta = getTargetTop() - scrollRoot.scrollTop;
       if (Math.abs(delta) < 2) return;
       scrollRoot.scrollTo({
         top: Math.max(0, scrollRoot.scrollTop + delta),

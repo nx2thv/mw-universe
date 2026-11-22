@@ -286,7 +286,7 @@ export default function MarcusBriefPage() {
           bullets: [
             "Tóc:\nMàu đen. Cắt gọn hai bên, phần trên đỉnh dài vừa đủ để vuốt gel/vuốt về phía sau.\n\nNói chung phần tóc cha này cũng cảm tính tùy tâm, mỗi comm tùy context mà vẽ 1 kiểu nên artist xem ảnh tham khảo th. Nhưng idea chung là lúc bth sẽ vuốt gọn về sau, có hoặc không vài cọng lòa xòa. Còn lúc ở nhà sẽ bớt chải chuốt hơn.",
             "Râu:\n Italian beard style (xem ảnh tham khảo).",
-            "Phụ kiện:\nnhẫn cưới màu vàng bên tay trái.\n hai thẻ dogtag trên cổ (khắc tên 'Marcus Hayes' — font: Helvetica).",
+            "Phụ kiện:\nnhẫn cưới màu vàng bên tay trái.\n hai thẻ dogtag trên cổ (khắc tên 'Marcus Hayes' — font: Helvetica.",
           ],
         },
         {
@@ -319,27 +319,17 @@ export default function MarcusBriefPage() {
     ...section,
     anchor: section.id.replace(/\s+/g, "-").toLowerCase(),
   }));
-  const chapterLabelsByLang: Record<"en" | "vi", Record<string, string>> = {
-    en: {
-      "basic info": "Snapshot",
-      face: "Face",
-      "hair and stuffs": "Hair & Acc",
-      "dilf coded": "Build",
-      tatts: "Ink",
-    },
-    vi: {
-      "basic info": "Tổng quan",
-      face: "Gương mặt",
-      "hair and stuffs": "Tạo hình",
-      "dilf coded": "Dáng người",
-      tatts: "Hình xăm",
-    },
+  const chapterLabels: Record<string, string> = {
+    "basic info": "Snapshot",
+    face: "Face",
+    "hair and stuffs": "Hair & Acc",
+    "dilf coded": "Build",
+    tatts: "Ink",
   };
-  const chapterLabels = chapterLabelsByLang[language] || chapterLabelsByLang.en;
   const chapterItems = [
     ...sectionAnchors.map((section) => ({
       anchor: section.anchor,
-      label: chapterLabels[section.id] || section.kicker,
+      label: chapterLabels[section.id] || section.id,
     })),
     {
       anchor: "gallery",

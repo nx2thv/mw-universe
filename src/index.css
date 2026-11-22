@@ -3326,6 +3326,7 @@ section[data-section-index] {
   gap: 0.3rem;
   z-index: 190;
   padding-right: 0.55rem;
+  padding-left: 0.35rem;
 }
 
 .brief-chapter-rail::after {

@@ -64,7 +64,7 @@ export default function AuChapterNavigation({ chapters }: { chapters: Chapter[] 
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
         <button type="button" className="home-journey-chapter-trigger" aria-expanded={open}
           aria-label={label} onClick={() => setOpen((value) => !value)}>
-          <span className="home-journey-chapter-trigger-kicker">{language === "vi" ? "Mục" : "Chapter"}</span>
+          <span className="home-journey-chapter-trigger-kicker">{language === "vi" ? "Chapter" : "Chapter"}</span>
           <span className="home-journey-chapter-trigger-current">{chapters.find((chapter) => chapter.id === activeId)?.label}</span>
           <span className="home-journey-chapter-trigger-caret" aria-hidden="true">{open ? "−" : "+"}</span>
         </button>

@@ -490,6 +490,14 @@ body:has(.au-archive) {
   transition: color 160ms ease, transform 160ms ease;
 }
 
+.au-archive__index-link.is-disabled {
+  opacity: 0.3;
+  filter: blur(1px);
+  pointer-events: none;
+  cursor: default;
+  user-select: none;
+}
+
 .au-archive__index-thumb {
   position: relative;
   display: grid;

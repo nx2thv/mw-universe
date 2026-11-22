@@ -205,9 +205,9 @@ export default function WilliamBriefPage() {
           kicker: "A. Snapshot",
           bullets: [
             "Male",
-            "20/10 (Libra).",
-            "Height: 5'10\"/177cm.",
-            "Weight: 130 pounds/57-58kg.",
+            "20/10 (Libra)",
+            "Height: 5'10\"/177cm",
+            "Weight: 130 pounds/57-58kg",
             "Skintone:\n#F6E0D1\n Porcelain fair with soft flush.",
             "Occupation:\n Used to be a model.\n Now a full-time fashion designer at Chanel.",
             "First impression:\n Ethereal, graceful, androgynous beauty.\n" +
@@ -292,8 +292,8 @@ export default function WilliamBriefPage() {
           bullets: [
             "Nam",
             "20/10 (Thiên Bình)",
-            "Chiều cao: 1m77.",
-            "Cân nặng: Khoảng 57-58kg.",
+            "Chiều cao: 1m77",
+            "Cân nặng: Khoảng 57-58kg",
             "Màu da:\n #F6E0D1\n màu da trắng hồng, má hơi ửng đỏ.",
             "Nghề nghiệp:\n Cựu người mẫu.\n Hiện tại đã đổi sang làm thiết kế thời trang ở Chanel.",
             "Ấn tượng đầu tiên:\n Nét đẹp phi giới tính.\nTrông dễ thương nhưng miệng lưỡi sắc sảo.\n Là kiểu người ít ai với tới được.",
@@ -305,7 +305,7 @@ export default function WilliamBriefPage() {
           kicker: "B. Cấu trúc mặt",
           bullets: [
             "Chân mày:\n Lông mày được tỉa gọn. Phần đuôi hơi nhướng lên.\n(Ảnh đầu ở 2 ref xếp đè lên nhau.)",
-            "Mắt:\n Đuôi mắt xếch nhẹ như mắt cáo.\n phần mí hơi hạ/híp lại — tạo cảm giác như đang đánh giá người đối diện.\nCó nốt ruồi nhỏ ở dưới mắt phải.\n(Ảnh thứ hai ở 2 ref xếp đè lên nhau.)",
+            "Mắt:\n Đuôi mắt xếch nhẹ như mắt cáo.\n phần mí hơi hạ/híp lại, tạo cảm giác như đang đánh giá người đối diện.\nCó nốt ruồi nhỏ ở dưới mắt phải.\n(Ảnh thứ hai ở 2 ref xếp đè lên nhau.)",
             "Màu mắt:\n #C3d5dc\n Màu xanh sáng và lạnh.",
             "Mũi, hàm & môi:\n Sống mũi thẳng, đầu mũi nhỏ.\n Hay chu, bĩu môi.\n Môi dưới mềm và đầy, môi trên có hai đỉnh với rãnh nhỏ.\n mặt trái xoan thon gọn, cằm nhọn vừa đủ, góc hàm mảnh.\n có tàn nhang (xem ảnh tham khảo).",
           ],
@@ -355,27 +355,17 @@ export default function WilliamBriefPage() {
     ...section,
     anchor: section.id.replace(/\s+/g, "-").toLowerCase(),
   }));
-  const chapterLabelsByLang: Record<"en" | "vi", Record<string, string>> = {
-    en: {
-      "basic info": "Snapshot",
-      face: "Face",
-      "hair and stuffs": "Hair & Acc",
-      silhouette: "Build",
-      tatts: "Ink",
-    },
-    vi: {
-      "basic info": "Tổng quan",
-      face: "Gương mặt",
-      "hair and stuffs": "Tạo hình",
-      silhouette: "Dáng người",
-      tatts: "Hình xăm",
-    },
+  const chapterLabels: Record<string, string> = {
+    "basic info": "Snapshot",
+    face: "Face",
+    "hair and stuffs": "Hair & Acc",
+    "silhouette": "Build",
+    tatts: "Ink",
   };
-  const chapterLabels = chapterLabelsByLang[language] || chapterLabelsByLang.en;
   const chapterItems = [
     ...sectionAnchors.map((section) => ({
       anchor: section.anchor,
-      label: chapterLabels[section.id] || section.kicker,
+      label: chapterLabels[section.id] || section.id,
     })),
     {
       anchor: "gallery",
