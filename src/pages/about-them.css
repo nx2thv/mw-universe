@@ -1504,11 +1504,145 @@ body:has(.au-archive--entry) {
 }
 
 .au-archive--entry .au-card__text {
-  width: min(100%, 40rem);
+  width: 100%;
   height: auto;
   max-height: none;
   overflow: visible;
   padding-right: 0;
+  gap: 2.5rem;
+  text-align: left;
+}
+
+.au-context-section {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--au-line);
+}
+
+.au-context-section .au-card__label,
+.au-commission-archive .au-card__label {
+  color: var(--au-dim);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.au-context-section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.au-commission-archive {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.au-commission-archive .au-card__label {
+  text-align: right;
+}
+
+.au-commission-archive__images {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.au-commission-archive__artwork {
+  width: min(72%, 44rem);
+  min-width: 0;
+  margin: 0;
+  justify-self: end;
+}
+
+.au-commission-archive__artwork:nth-child(even) {
+  justify-self: start;
+}
+
+.au-commission-archive--left .au-card__label {
+  text-align: left;
+}
+
+.au-commission-archive--left .au-commission-archive__artwork {
+  justify-self: start;
+}
+
+.au-commission-archive--left .au-commission-archive__artwork:nth-child(even) {
+  justify-self: end;
+}
+
+.au-commission-archive__artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.au-commission-archive__artwork figcaption {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  text-align: left;
+}
+
+.au-commission-archive__title {
+  color: var(--au-ink);
+  font: 1.2rem / 1.3 "Alegreya", serif;
+}
+
+.au-commission-archive__credit,
+.au-commission-archive__note {
+  color: var(--au-muted);
+  font: 0.65rem / 1.5 "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 540px) {
+  .au-commission-archive__artwork {
+    width: 92%;
+  }
+}
+
+.au-context-section__body {
+  width: 100%;
+  max-width: 65ch;
+  color: var(--au-muted);
+  font: clamp(1.05rem, 1.4vw, 1.2rem) / 1.6 "Alegreya", serif;
+}
+
+.au-context-section__body.is-collapsed {
+  max-height: 9.6em;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+
+.au-context-section__body .au-card__paragraph {
+  margin: 0 0 1em;
+  font: inherit;
+  text-align: left;
+}
+
+.au-context-section__body .au-card__paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.au-context-section__toggle {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--au-ink);
+  font: 0.65rem / 1.4 "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.au-context-section__toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 .au-archive--entry .au-card__board-wrap {

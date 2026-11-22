@@ -25,6 +25,16 @@ type CommissionRow = OrderedRow & {
   alt_text_vi: string | null;
 };
 
+type DesignRow = OrderedRow & {
+  character: "marcus" | "william" | "both";
+  image_path: string;
+  artist_credit: string;
+  caption: string | null;
+  caption_vi: string | null;
+  alt_text: string | null;
+  alt_text_vi: string | null;
+};
+
 export type AuRow = {
   id: string;
   legacy_id: string | null;
@@ -38,8 +48,10 @@ export type AuRow = {
   nav_image_path: string | null;
   tags: string[];
   tags_vi: string[] | null;
+  has_alternative_design: boolean | null;
   au_context_sections: ContextRow[];
   au_commissions: CommissionRow[];
+  au_design_images: DesignRow[];
 };
 
 export type AuEntry = ReturnType<typeof localizeAuEntry>;
@@ -65,6 +77,16 @@ export function localizeAuEntry(row: AuRow, language: "en" | "vi") {
     indexImage: row.nav_image_path ? getPublicImageUrl(row.nav_image_path) : undefined,
     premise: translated(row.subtitle, row.subtitle_vi, language),
     motifs: language === "vi" ? row.tags_vi ?? row.tags : row.tags,
+    hasAlternativeDesign: row.has_alternative_design === true,
+    designImages: [...row.au_design_images].sort(compareDisplayOrder).map((design) => ({
+      id: design.id,
+      title: "",
+      artist: design.artist_credit,
+      image: getPublicImageUrl(design.image_path),
+      note: translated(design.caption, design.caption_vi, language),
+      alt: translated(design.alt_text, design.alt_text_vi, language)
+        || `${row.title}: ${design.character === "both" ? "Marcus & William" : design.character} — ${language === "vi" ? "thiết kế" : "design"}`,
+    })),
     contextSections: [...row.au_context_sections].sort(compareDisplayOrder).map((section) => ({
       id: section.id,
       label: translated(section.label, section.label_vi, language),
@@ -95,10 +117,12 @@ export async function getAuEntries() {
     .from("aus")
     .select(`
       id, legacy_id, slug, title, title_vi, subtitle, subtitle_vi,
-      nav_label, nav_label_vi, nav_image_path, tags, tags_vi,
+      nav_label, nav_label_vi, nav_image_path, tags, tags_vi, has_alternative_design,
       au_context_sections (id, label, label_vi, body, body_vi, sort_order, created_at),
       au_commissions (id, title, title_vi, caption, caption_vi, artist_credit,
-        image_path, alt_text, alt_text_vi, sort_order, created_at)
+        image_path, alt_text, alt_text_vi, sort_order, created_at),
+      au_design_images (id, character, image_path, artist_credit, caption, caption_vi,
+        alt_text, alt_text_vi, sort_order, created_at)
     `)
     .eq("is_published", true)
     .order("sort_order", { ascending: true })

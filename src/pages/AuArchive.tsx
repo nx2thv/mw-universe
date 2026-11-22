@@ -1,7 +1,9 @@
 import "./about-them.css";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../LanguageContext";
 import PageCredit from "../components/PageCredit";
+import AuContextSection from "../components/AuContextSection";
+import AuCommissionArchive from "../components/AuCommissionArchive";
 import auBackgroundVideo from "../../assets/au1-background-small.m4v?url";
 
 import { getAuEntries, localizeAuEntry, matchesAu, type AuEntry, type AuRow } from "../lib/auEntries";
@@ -42,7 +44,6 @@ const translations = {
     retry: "Try again",
     noAus: "No AUs have been published yet.",
     unavailable: "This AU is unavailable or has not been published.",
-    empty: "not here yet...",
     sharedView: "Showing linked AU",
     clearSharedView: "Show all AUs",
     gatePrompt: "Would you like to see\nthem in another universe?",
@@ -60,7 +61,6 @@ const translations = {
     retry: "Thử lại",
     noAus: "Chưa có AU nào được xuất bản.",
     unavailable: "AU này không khả dụng hoặc chưa được xuất bản.",
-    empty: "not here yet...",
     sharedView: "Đang xem AU được gửi",
     clearSharedView: "Xem tất cả AU",
     gatePrompt: "Xem họ ở vũ\ntrụ khác nhé?",
@@ -325,52 +325,22 @@ export default function AuArchive() {
               <div className="au-card__body">
                 <div className="au-card__text">
                   {activeAuEntry.contextSections.map((section) => (
-                    <div key={section.id} className="au-card__meta-block">
-                      <p className="au-card__label">{section.label}</p>
-                      {section.paragraphs.map((paragraph, index) => (
-                        <p key={index} className="au-card__paragraph">{paragraph}</p>
-                      ))}
-                    </div>
+                    <AuContextSection key={section.id} label={section.label} paragraphs={section.paragraphs} />
                   ))}
                 </div>
 
-                <div className="au-card__board-wrap">
-                  <div
-                    className={`au-photoboard ${activeAuEntry.commissions.length <= 1
-                      ? "is-single"
-                      : activeAuEntry.commissions.length === 2
-                        ? "is-duo"
-                        : "is-multi"
-                      }`}
-                  >
-                    {activeAuEntry.commissions.length === 0 && <p className="au-card__paragraph">{t.empty}</p>}
-                    {activeAuEntry.commissions.map((commission, commissionIndex) => {
-                      const artistTagDirection = commissionIndex % 2 === 0 ? "is-right" : "is-left";
-
-                      return (
-                        <figure
-                          key={commission.id}
-                          className="au-polaroid au-polaroid--auto"
-                          style={{
-                            ["--pin-offset" as string]: `${(commissionIndex % 5) * 5 - 10}px`,
-                          } as CSSProperties}
-                        >
-                          <span className="au-polaroid__pin" aria-hidden="true" />
-                          {commission.artist ? (
-                            <span className={`about-story__artist-tag ${artistTagDirection}`}>{`(A) ${commission.artist}`}</span>
-                          ) : null}
-                          <div className="au-polaroid__image">
-                            <img src={commission.image} alt={commission.alt} loading="lazy" />
-                          </div>
-                          <figcaption>
-                            <span>{commission.title}</span>
-                            {commission.note && <small>{commission.note}</small>}
-                          </figcaption>
-                        </figure>
-                      );
-                    })}
-                  </div>
-                </div>
+                {activeAuEntry.hasAlternativeDesign && (
+                  <AuCommissionArchive
+                    key={`${activeAuEntry.id}-designs`}
+                    commissions={activeAuEntry.designImages}
+                    heading={language === "vi" ? "Thiết kế" : "Designs"}
+                  />
+                )}
+                <AuCommissionArchive
+                  key={activeAuEntry.id}
+                  commissions={activeAuEntry.commissions}
+                  startSide={activeAuEntry.hasAlternativeDesign ? "left" : "right"}
+                />
               </div>
               {copiedAuId === activeAuEntry.id ? (
                 <p className="au-card__copy-state">{t.copied}</p>
