@@ -143,10 +143,12 @@ export default function AuArchive() {
       data-custom-background={activeAuEntry?.theme.background ? "" : undefined}
       data-custom-text={activeAuEntry?.theme.text ? "" : undefined}
       data-custom-accent={activeAuEntry?.theme.accent ? "" : undefined}
+      data-header-follows-text={activeAuEntry?.theme.headerFollowsText ? "" : undefined}
       style={activeAuEntry ? {
         "--au-bg": activeAuEntry.theme.background ?? undefined,
         "--au-ink": activeAuEntry.theme.text ?? undefined,
         "--au-accent": activeAuEntry.theme.accent ?? undefined,
+        "--au-heading": activeAuEntry.theme.heading ?? undefined,
       } as CSSProperties : undefined}
     >
       <UniversalTopBar titleDestination={focusIdeaId ? getBriefFocusHub(focusIdeaId) : undefined} />

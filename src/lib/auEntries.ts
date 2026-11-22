@@ -54,6 +54,8 @@ export type AuRow = {
   background_color: string | null;
   text_color: string | null;
   accent_color: string | null;
+  header_follows_text: boolean;
+  heading_color: string | null;
   au_context_sections: ContextRow[];
   au_commissions: CommissionRow[];
   au_design_images: DesignRow[];
@@ -87,6 +89,8 @@ export function localizeAuEntry(row: AuRow, language: "en" | "vi") {
       background: row.background_color,
       text: row.text_color,
       accent: row.accent_color,
+      headerFollowsText: row.header_follows_text === true,
+      heading: row.heading_color,
     },
     designImages: [...row.au_design_images].sort(compareDisplayOrder).map((design) => ({
       id: design.id,
@@ -130,7 +134,7 @@ export async function getAuEntries() {
     .select(`
       id, legacy_id, slug, title, title_vi, subtitle, subtitle_vi,
       nav_label, nav_label_vi, nav_image_path, tags, tags_vi, has_alternative_design,
-      background_color, text_color, accent_color,
+      background_color, text_color, accent_color, header_follows_text, heading_color,
       au_context_sections (id, label, label_vi, nav_label, nav_label_vi, body, body_vi, sort_order, created_at),
       au_commissions (id, title, title_vi, caption, caption_vi, artist_credit,
         image_path, alt_text, alt_text_vi, sort_order, created_at),

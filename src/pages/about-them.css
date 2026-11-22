@@ -434,7 +434,7 @@ body:has(.au-archive) {
   left: 0;
   z-index: 2;
   bottom: clamp(3rem, 4.3vh, 3.4rem);
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
   height: clamp(5.1rem, 8vw, 6.3rem);
   margin: 0;
@@ -460,9 +460,8 @@ body:has(.au-archive) {
   top: calc(0.68rem + (clamp(3.3rem, 7vw, 4.35rem) / 2));
   z-index: 0;
   height: 1px;
-  background:
-    repeating-linear-gradient(90deg, rgba(212, 193, 167, 0.42) 0 1px, transparent 1px 4px),
-    linear-gradient(90deg, transparent, var(--au-line) 10%, rgba(155, 106, 82, 0.34) 50%, var(--au-line) 90%, transparent);
+  background: repeating-linear-gradient(90deg, var(--au-index-dot, rgba(212, 193, 167, 0.42)) 0 1px, transparent 1px 4px);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
 .au-archive:not(.au-archive--welcome)>.au-archive__index .au-archive__index-link {
@@ -569,7 +568,7 @@ body:has(.au-archive) {
   left: 0;
   z-index: 2;
   bottom: clamp(3rem, 4.3vh, 3.4rem);
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
   height: clamp(5.1rem, 8vw, 6.3rem);
   margin: 0;
@@ -581,6 +580,15 @@ body:has(.au-archive) {
   backdrop-filter: none;
   box-shadow: none;
   scrollbar-width: none;
+}
+
+/* Auto margins centre a short row and resolve to zero when it overflows. */
+.au-archive__index > :first-child {
+  margin-inline-start: auto;
+}
+
+.au-archive__index > :last-child {
+  margin-inline-end: auto;
 }
 
 .au-archive__load-state {
@@ -1323,6 +1331,7 @@ body:has(.au-archive--entry) {
   --au-muted: color-mix(in srgb, var(--au-ink) 75%, transparent);
   --au-dim: color-mix(in srgb, var(--au-ink) 60%, transparent);
   --au-line: color-mix(in srgb, var(--au-ink) 24%, transparent);
+  --au-index-dot: color-mix(in srgb, var(--au-ink) 55%, transparent);
   color: var(--au-ink);
 }
 
@@ -1330,6 +1339,7 @@ body:has(.au-archive--entry) {
   --au-dim: color-mix(in srgb, var(--au-accent) 80%, transparent);
   --au-line: color-mix(in srgb, var(--au-accent) 30%, transparent);
   --au-accent-soft: color-mix(in srgb, var(--au-accent) 22%, transparent);
+  --au-index-dot: color-mix(in srgb, var(--au-accent) 65%, transparent);
 }
 
 .au-archive--entry[data-custom-text] .au-archive__index-name,
@@ -1337,19 +1347,19 @@ body:has(.au-archive--entry) {
   color: var(--au-muted);
 }
 
-.au-archive--entry[data-custom-text] .site-topbar .home-journey-title,
-.au-archive--entry[data-custom-text] .site-topbar .home-journey-language-trigger,
-.au-archive--entry[data-custom-text] .site-topbar .home-journey-language-option {
+.au-archive--entry[data-header-follows-text] .site-topbar .home-journey-title,
+.au-archive--entry[data-header-follows-text] .site-topbar .home-journey-language-trigger,
+.au-archive--entry[data-header-follows-text] .site-topbar .home-journey-language-option {
   color: var(--au-ink);
   text-shadow: none;
 }
 
-.au-archive--entry[data-custom-text] .site-topbar .home-journey-language-menu {
+.au-archive--entry[data-header-follows-text] .site-topbar .home-journey-language-menu {
   border-color: var(--au-line);
   background: var(--au-bg);
 }
 
-.au-archive--entry[data-custom-text] .site-topbar .home-journey-language-option:is(:hover, :focus-visible, .is-active) {
+.au-archive--entry[data-header-follows-text] .site-topbar .home-journey-language-option:is(:hover, :focus-visible, .is-active) {
   background: color-mix(in srgb, var(--au-ink) 12%, transparent);
 }
 
@@ -1489,7 +1499,7 @@ body:has(.au-archive--entry) {
 .au-entry-hero__subtitle {
   max-width: 36ch;
   margin: 0;
-  color: var(--au-muted);
+  color: var(--au-heading, var(--au-muted));
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
   font-size: clamp(1.25rem, 2.6vw, 2.25rem);
@@ -1551,7 +1561,7 @@ body:has(.au-archive--entry) {
 
 .au-context-section .au-card__label,
 .au-commission-archive .au-card__label {
-  color: var(--au-dim);
+  color: var(--au-heading, var(--au-dim));
   font-size: 0.85rem;
   text-align: left;
 }
@@ -1705,7 +1715,7 @@ body:has(.au-archive--entry) {
   position: relative;
   left: auto;
   bottom: auto;
-  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.01rem, env(safe-area-inset-bottom));
   transform: none;
 }
 
