@@ -10,6 +10,8 @@ type OrderedRow = {
 type ContextRow = OrderedRow & {
   label: string;
   label_vi: string | null;
+  nav_label: string | null;
+  nav_label_vi: string | null;
   body: string;
   body_vi: string | null;
 };
@@ -49,6 +51,9 @@ export type AuRow = {
   tags: string[];
   tags_vi: string[] | null;
   has_alternative_design: boolean | null;
+  background_color: string | null;
+  text_color: string | null;
+  accent_color: string | null;
   au_context_sections: ContextRow[];
   au_commissions: CommissionRow[];
   au_design_images: DesignRow[];
@@ -78,6 +83,11 @@ export function localizeAuEntry(row: AuRow, language: "en" | "vi") {
     premise: translated(row.subtitle, row.subtitle_vi, language),
     motifs: language === "vi" ? row.tags_vi ?? row.tags : row.tags,
     hasAlternativeDesign: row.has_alternative_design === true,
+    theme: {
+      background: row.background_color,
+      text: row.text_color,
+      accent: row.accent_color,
+    },
     designImages: [...row.au_design_images].sort(compareDisplayOrder).map((design) => ({
       id: design.id,
       title: "",
@@ -90,6 +100,8 @@ export function localizeAuEntry(row: AuRow, language: "en" | "vi") {
     contextSections: [...row.au_context_sections].sort(compareDisplayOrder).map((section) => ({
       id: section.id,
       label: translated(section.label, section.label_vi, language),
+      navLabel: (language === "vi" ? section.nav_label_vi : section.nav_label)?.trim()
+        || translated(section.label, section.label_vi, language),
       paragraphs: translated(section.body, section.body_vi, language)
         .split(/\r?\n\s*\r?\n/)
         .map((paragraph) => paragraph.trim())
@@ -118,7 +130,8 @@ export async function getAuEntries() {
     .select(`
       id, legacy_id, slug, title, title_vi, subtitle, subtitle_vi,
       nav_label, nav_label_vi, nav_image_path, tags, tags_vi, has_alternative_design,
-      au_context_sections (id, label, label_vi, body, body_vi, sort_order, created_at),
+      background_color, text_color, accent_color,
+      au_context_sections (id, label, label_vi, nav_label, nav_label_vi, body, body_vi, sort_order, created_at),
       au_commissions (id, title, title_vi, caption, caption_vi, artist_credit,
         image_path, alt_text, alt_text_vi, sort_order, created_at),
       au_design_images (id, character, image_path, artist_credit, caption, caption_vi,

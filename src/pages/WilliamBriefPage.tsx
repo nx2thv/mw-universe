@@ -866,7 +866,6 @@ export default function WilliamBriefPage() {
                           setSelectedGalleryImage({
                             src: item.src,
                             alt: `William solo commission by ${item.artist}`,
-                            caption: item.artist,
                           })
                         }
                         aria-label={`Open William solo commission by ${item.artist}`}

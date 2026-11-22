@@ -2,11 +2,13 @@ import { useId, useLayoutEffect, useRef, useState } from "react";
 import { useLanguage } from "../LanguageContext";
 
 type Props = {
+  sectionId?: string;
   label: string;
   paragraphs: string[];
+  side?: "left" | "right";
 };
 
-export default function AuContextSection({ label, paragraphs }: Props) {
+export default function AuContextSection({ label, paragraphs, side = "left", sectionId }: Props) {
   const { language } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
@@ -28,7 +30,7 @@ export default function AuContextSection({ label, paragraphs }: Props) {
   }, [paragraphs]);
 
   return (
-    <section className="au-context-section" aria-labelledby={`${id}-label`}>
+    <section id={sectionId} className={`au-context-section au-context-section--${side}`} aria-labelledby={`${id}-label`}>
       <h2 id={`${id}-label`} className="au-card__label">{label}</h2>
       <div
         ref={bodyRef}
@@ -48,7 +50,7 @@ export default function AuContextSection({ label, paragraphs }: Props) {
           onClick={() => setExpanded((value) => !value)}
         >
           {language === "vi"
-            ? expanded ? "Thu gọn" : "Xem đầy đủ"
+            ? expanded ? "Thu gọn" : "Xem full"
             : expanded ? "View less" : "View full"}
           <span aria-hidden="true">{expanded ? "↑" : "↓"}</span>
         </button>

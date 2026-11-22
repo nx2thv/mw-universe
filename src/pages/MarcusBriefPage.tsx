@@ -856,7 +856,6 @@ export default function MarcusBriefPage() {
                             setSelectedGalleryImage({
                               src: item.src,
                               alt: `Marcus solo commission ${item.label}`,
-                              caption: item.label,
                             })
                           }
                           aria-label={`Open Marcus solo commission ${item.label}`}

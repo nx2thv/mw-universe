@@ -1,9 +1,13 @@
 import "./about-them.css";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useLanguage } from "../LanguageContext";
 import PageCredit from "../components/PageCredit";
+import UniversalTopBar from "../components/UniversalTopBar";
+import { getBriefFocusHub } from "../lib/briefFocus";
 import AuContextSection from "../components/AuContextSection";
 import AuCommissionArchive from "../components/AuCommissionArchive";
+import AuChapterNavigation from "../components/AuChapterNavigation";
 import auBackgroundVideo from "../../assets/au1-background-small.m4v?url";
 
 import { getAuEntries, localizeAuEntry, matchesAu, type AuEntry, type AuRow } from "../lib/auEntries";
@@ -28,10 +32,6 @@ const dustSpecs: DustSpec[] = [
   { left: "88%", top: "34%", size: "2px", duration: "19s", delay: "-6s", driftX: "10px", driftY: "-20px" },
 ];
 
-const AU_ENTRY_TRANSITION_NAV_DELAY_MS = 920;
-const AU_ENTRY_TRANSITION_TOTAL_MS = 1880;
-type AuEntryTransitionPhase = "leaving" | "arriving";
-
 const translations = {
   en: {
     titleLabel: "rorrim world",
@@ -39,16 +39,11 @@ const translations = {
       "\"...mirror symmetry implies that the masses and couplings of the particles in the mirror sector are exactly the same as the corresponding ones in the ordinary sector... it is an exact, unbroken symmetry of the theory.\"",
     citation: "R. Foot, 2004",
     jumpLabel: "Jump to an AU",
-    loading: "Loading universes…",
+    loading: "Loading...",
     loadError: "Could not load the AU archive.",
     retry: "Try again",
     noAus: "No AUs have been published yet.",
     unavailable: "This AU is unavailable or has not been published.",
-    sharedView: "Showing linked AU",
-    clearSharedView: "Show all AUs",
-    gatePrompt: "Would you like to see\nthem in another universe?",
-    copyLink: "Copy AU link",
-    copied: "Copied",
   },
   vi: {
     titleLabel: "rorrim world",
@@ -56,58 +51,60 @@ const translations = {
       "\"...lý thuyết đối xứng gương cho rằng mọi hạt tồn tại trong thế giới phản chiếu đều mang cùng một khối lượng và bản chất như phiên bản của chúng ở thế giới thông thường... một sự đối xứng hoàn hảo không thể phá vỡ.\"",
     citation: "R. Foot, 2004",
     jumpLabel: "Đi tới AU",
-    loading: "Đang tải các vũ trụ…",
+    loading: "Loading...",
     loadError: "Không thể tải kho AU.",
     retry: "Thử lại",
     noAus: "Chưa có AU nào được xuất bản.",
     unavailable: "AU này không khả dụng hoặc chưa được xuất bản.",
-    sharedView: "Đang xem AU được gửi",
-    clearSharedView: "Xem tất cả AU",
-    gatePrompt: "Xem họ ở vũ\ntrụ khác nhé?",
-    copyLink: "Sao chép link AU",
-    copied: "Đã sao chép",
   },
 } as const;
 
-function getSharedAuId() {
-  if (typeof window === "undefined") return null;
-  return new URLSearchParams(window.location.search).get("au");
-}
-
-function getGatedAuId() {
-  if (typeof window === "undefined") return null;
-  return new URLSearchParams(window.location.search).get("gate");
+function sectionSide(index: number): "left" | "right" {
+  return index % 2 === 0 ? "left" : "right";
 }
 
 export default function AuArchive() {
   const { language } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { slug } = useParams<{ slug: string }>();
+  const params = new URLSearchParams(location.search);
+  const focusIdeaId = params.get("focusIdea")?.trim();
+  const requestedAu = slug || params.get("au")?.trim() || params.get("gate")?.trim();
   const [auRows, setAuRows] = useState<AuRow[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [expandedDesignAuId, setExpandedDesignAuId] = useState<string | null>(null);
   const auEntries = useMemo(() => auRows.map((row) => localizeAuEntry(row, language)), [auRows, language]);
   const archiveRef = useRef<HTMLElement | null>(null);
-  const [sharedAuId, setSharedAuId] = useState<string | null>(getSharedAuId);
-  const [gatedAuId, setGatedAuId] = useState<string | null>(getGatedAuId);
-  const [selectedAuId, setSelectedAuId] = useState<string | null>(null);
-  const [openAuMenuId, setOpenAuMenuId] = useState<string | null>(null);
-  const [copiedAuId, setCopiedAuId] = useState<string | null>(null);
-  const [entryTransitionPhase, setEntryTransitionPhase] = useState<AuEntryTransitionPhase | null>(null);
-  const entryTransitionTimeoutsRef = useRef<number[]>([]);
   const t = translations[language] || translations.en;
-  const activeAuEntry = sharedAuId
-    ? auEntries.find((entry) => matchesAu(entry, sharedAuId))
-    : selectedAuId
-      ? auEntries.find((entry) => entry.id === selectedAuId)
-      : null;
-  const gatedAuEntry = gatedAuId
-    ? auEntries.find((entry) => matchesAu(entry, gatedAuId))
+  const activeAuEntry = requestedAu
+    ? auEntries.find((entry) => matchesAu(entry, requestedAu))
     : null;
-  const welcomeEntries = gatedAuEntry ? [gatedAuEntry] : auEntries;
   const showWelcome = !activeAuEntry;
-  const requestedAuMissing = Boolean(
-    (sharedAuId && !activeAuEntry) || (gatedAuId && !gatedAuEntry)
-  );
+  const showChapterNavigation = (activeAuEntry?.contextSections.length ?? 0) >= 3;
+  const chapters = useMemo(() => activeAuEntry ? [
+    ...activeAuEntry.contextSections.map((section) => ({ id: `au-context-${section.id}`, label: section.navLabel })),
+    ...(activeAuEntry.hasAlternativeDesign ? [{ id: "au-design", label: "Design" }] : []),
+    { id: "au-commissions", label: activeAuEntry.commissions.length > 0 ? "Archive" : language === "vi" ? "Chưa có gì để xem" : "Nothing to show yet" },
+  ] : [], [activeAuEntry, language]);
+  const requestedAuMissing = Boolean(requestedAu && !activeAuEntry);
+  const visibleDesignCount = activeAuEntry
+    ? expandedDesignAuId === activeAuEntry.id
+      ? activeAuEntry.designImages.length
+      : Math.min(2, activeAuEntry.designImages.length)
+    : 0;
+  const showIndexState = isLoading || loadError || requestedAuMissing || auEntries.length === 0;
+
+  const getAuHref = (entry: AuEntry) => {
+    const search = new URLSearchParams(location.search);
+    search.delete("au");
+    search.delete("gate");
+    const query = search.toString();
+    return `/au/${encodeURIComponent(entry.slug)}${query ? `?${query}` : ""}${location.hash}`;
+  };
+  const activeAuHref = activeAuEntry ? getAuHref(activeAuEntry) : null;
 
   useEffect(() => {
     let cancelled = false;
@@ -129,77 +126,31 @@ export default function AuArchive() {
   }, [loadAttempt]);
 
   useEffect(() => {
-    return () => {
-      entryTransitionTimeoutsRef.current.forEach((timeoutId) => window.clearTimeout(timeoutId));
-    };
-  }, []);
+    if (activeAuHref && activeAuHref !== `${location.pathname}${location.search}${location.hash}`) {
+      navigate(activeAuHref, { replace: true });
+    }
+  }, [activeAuHref, location.pathname, location.search, location.hash, navigate]);
 
   useEffect(() => {
+    setExpandedDesignAuId(null);
     if (activeAuEntry) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [activeAuEntry?.id]);
 
-  const getAuShareUrl = (entry: AuEntry) => {
-    const url = new URL("/au", window.location.origin);
-    url.searchParams.set("gate", entry.code);
-    return url.toString();
-  };
-
-  const copyAuShareUrl = async (entry: AuEntry) => {
-    const shareUrl = getAuShareUrl(entry);
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopiedAuId(entry.id);
-      setOpenAuMenuId(null);
-      window.setTimeout(() => setCopiedAuId((current) => (current === entry.id ? null : current)), 1800);
-    } catch (error) {
-      console.error("Could not copy AU link:", error);
-      window.prompt("Copy this AU link:", shareUrl);
-    }
-  };
-
-  const applyOpenAuEntry = (entry: AuEntry) => {
-    if (sharedAuId || gatedAuId) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("au");
-      url.searchParams.delete("gate");
-      window.history.replaceState(window.history.state, "", url);
-      setSharedAuId(null);
-      setGatedAuId(null);
-    }
-    setSelectedAuId(entry.id);
-    setOpenAuMenuId(null);
-    setCopiedAuId(null);
-  };
-
-  const openAuEntry = (entry: AuEntry) => {
-    if (activeAuEntry?.id === entry.id || entryTransitionPhase) return;
-
-    if (!showWelcome) {
-      applyOpenAuEntry(entry);
-      return;
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      applyOpenAuEntry(entry);
-      return;
-    }
-
-    entryTransitionTimeoutsRef.current.forEach((timeoutId) => window.clearTimeout(timeoutId));
-    setEntryTransitionPhase("leaving");
-
-    entryTransitionTimeoutsRef.current = [
-      window.setTimeout(() => {
-        applyOpenAuEntry(entry);
-        setEntryTransitionPhase("arriving");
-      }, AU_ENTRY_TRANSITION_NAV_DELAY_MS),
-      window.setTimeout(() => {
-        setEntryTransitionPhase(null);
-      }, AU_ENTRY_TRANSITION_TOTAL_MS),
-    ];
-  };
-
   return (
-    <main ref={archiveRef} className={`au-archive ${showWelcome ? "au-archive--welcome" : "au-archive--entry"} about-portal relative min-h-screen overflow-hidden text-[#f2ede2]`}>
+    <main
+      ref={archiveRef}
+      className={`au-archive ${showWelcome ? "au-archive--welcome" : "au-archive--entry"}${showChapterNavigation ? " au-archive--with-chapters" : ""} about-portal relative min-h-screen overflow-hidden text-[#f2ede2]`}
+      data-custom-background={activeAuEntry?.theme.background ? "" : undefined}
+      data-custom-text={activeAuEntry?.theme.text ? "" : undefined}
+      data-custom-accent={activeAuEntry?.theme.accent ? "" : undefined}
+      style={activeAuEntry ? {
+        "--au-bg": activeAuEntry.theme.background ?? undefined,
+        "--au-ink": activeAuEntry.theme.text ?? undefined,
+        "--au-accent": activeAuEntry.theme.accent ?? undefined,
+      } as CSSProperties : undefined}
+    >
+      <UniversalTopBar titleDestination={focusIdeaId ? getBriefFocusHub(focusIdeaId) : undefined} />
+      {showChapterNavigation && <AuChapterNavigation key={activeAuEntry?.id} chapters={chapters} />}
       <div className="about-portal__vignette pointer-events-none fixed inset-0" aria-hidden="true" />
       <div className="about-portal__grain pointer-events-none fixed inset-0" aria-hidden="true" />
 
@@ -247,10 +198,9 @@ export default function AuArchive() {
             </div>
           </div>
 
-          <nav className={`au-archive__index portal-fade-up portal-fade-up--choices ${gatedAuEntry ? "is-gated" : ""}`} aria-label={t.jumpLabel}>
-            {gatedAuEntry ? <p className="au-archive__gate-prompt">{t.gatePrompt}</p> : null}
-            {(isLoading || loadError || requestedAuMissing || auEntries.length === 0) && (
-              <div className="au-archive__load-state" role={loadError ? "alert" : "status"}>
+          <nav className={`au-archive__index${showIndexState ? " au-archive__index--state" : ""} portal-fade-up portal-fade-up--choices`} aria-label={t.jumpLabel} aria-busy={isLoading}>
+            {showIndexState && (
+              <div className={`au-archive__load-state${isLoading ? " au-archive__load-state--loading" : ""}`} role={loadError ? "alert" : "status"}>
                 <span>
                   {isLoading ? t.loading : loadError ? t.loadError : requestedAuMissing ? t.unavailable : t.noAus}
                 </span>
@@ -261,16 +211,16 @@ export default function AuArchive() {
                 )}
               </div>
             )}
-            {(!requestedAuMissing || isLoading) && welcomeEntries.map((entry) => {
+            {!showIndexState && auEntries.map((entry) => {
               const coverImage = entry.indexImage;
 
               return (
-                <button key={entry.id} type="button" className={`au-archive__index-link ${gatedAuEntry?.id === entry.id ? "is-active" : ""}`} onClick={() => openAuEntry(entry)}>
+                <Link key={entry.id} to={getAuHref(entry)} className="au-archive__index-link">
                   <span className="au-archive__index-thumb" aria-hidden="true">
                     {coverImage ? <img src={coverImage} alt="" loading="lazy" /> : <span>{entry.code}</span>}
                   </span>
                   <span className="au-archive__index-name">{entry.shortTitle}</span>
-                </button>
+                </Link>
               );
             })}
           </nav>
@@ -278,41 +228,18 @@ export default function AuArchive() {
       ) : null}
 
 
-
-      {sharedAuId ? (
-        <div className="au-archive__shared-bar" role="status" aria-live="polite">
-          <span>{t.sharedView}</span>
-        </div>
-      ) : null}
-
       {!showWelcome ? (
         <section className="au-archive__shelf portal-fade-up portal-fade-up--choices" aria-label={t.titleLabel}>
           {activeAuEntry ? (
             <article key={activeAuEntry.id} id={activeAuEntry.id} className="au-card au-card--stagger">
-              <div className="au-card__actions">
-                <button
-                  type="button"
-                  className="au-card__action-trigger"
-                  aria-label={`Open actions for ${activeAuEntry.title}`}
-                  aria-expanded={openAuMenuId === activeAuEntry.id}
-                  onClick={() => setOpenAuMenuId((current) => (current === activeAuEntry.id ? null : activeAuEntry.id))}
-                >
-                  ⋮
-                </button>
-                {openAuMenuId === activeAuEntry.id ? (
-                  <div className="au-card__action-menu">
-                    <button type="button" onClick={() => copyAuShareUrl(activeAuEntry)}>
-                      {t.copyLink}
-                    </button>
-                  </div>
-                ) : null}
-              </div>
               <header className="au-entry-hero">
-                <p className="au-entry-hero__code">{activeAuEntry.code}</p>
-                <h1 className="au-entry-hero__title">{activeAuEntry.title}</h1>
-                {activeAuEntry.premise && (
-                  <p className="au-entry-hero__subtitle">{activeAuEntry.premise}</p>
-                )}
+                <div className="au-entry-hero__intro">
+                  <p className="au-entry-hero__code">{activeAuEntry.code}</p>
+                  <h1 className="au-entry-hero__title">{activeAuEntry.title}</h1>
+                  {activeAuEntry.premise && (
+                    <p className="au-entry-hero__subtitle">{activeAuEntry.premise}</p>
+                  )}
+                </div>
                 {activeAuEntry.motifs.length > 0 && (
                   <ul className="au-entry-hero__tags" aria-label={language === "vi" ? "Chủ đề" : "Themes"}>
                     {activeAuEntry.motifs.map((motif, index) => (
@@ -323,28 +250,30 @@ export default function AuArchive() {
               </header>
 
               <div className="au-card__body">
-                <div className="au-card__text">
-                  {activeAuEntry.contextSections.map((section) => (
-                    <AuContextSection key={section.id} label={section.label} paragraphs={section.paragraphs} />
+                {activeAuEntry.contextSections.length > 0 && <div className="au-card__text">
+                  {activeAuEntry.contextSections.map((section, index) => (
+                    <AuContextSection key={section.id} sectionId={`au-context-${section.id}`} label={section.label} paragraphs={section.paragraphs} side={sectionSide(index)} />
                   ))}
-                </div>
+                </div>}
 
                 {activeAuEntry.hasAlternativeDesign && (
                   <AuCommissionArchive
                     key={`${activeAuEntry.id}-designs`}
+                    sectionId="au-design"
                     commissions={activeAuEntry.designImages}
-                    heading={language === "vi" ? "Thiết kế" : "Designs"}
+                    heading={language === "vi" ? "Design" : "Design"}
+                    startSide={sectionSide(activeAuEntry.contextSections.length)}
+                    onExpandedChange={(expanded) => setExpandedDesignAuId(expanded ? activeAuEntry.id : null)}
                   />
                 )}
                 <AuCommissionArchive
                   key={activeAuEntry.id}
+                  sectionId="au-commissions"
                   commissions={activeAuEntry.commissions}
-                  startSide={activeAuEntry.hasAlternativeDesign ? "left" : "right"}
+                  startSide={sectionSide(activeAuEntry.contextSections.length + (activeAuEntry.hasAlternativeDesign ? Math.max(1, visibleDesignCount) : 0))}
                 />
               </div>
-              {copiedAuId === activeAuEntry.id ? (
-                <p className="au-card__copy-state">{t.copied}</p>
-              ) : null}
+
             </article>
           ) : null}
         </section>
@@ -356,17 +285,16 @@ export default function AuArchive() {
             const coverImage = entry.indexImage;
 
             return (
-              <button
+              <Link
                 key={entry.id}
-                type="button"
+                to={getAuHref(entry)}
                 className={`au-archive__index-link ${activeAuEntry?.id === entry.id ? "is-active" : ""}`}
-                onClick={() => openAuEntry(entry)}
               >
                 <span className="au-archive__index-thumb" aria-hidden="true">
                   {coverImage ? <img src={coverImage} alt="" loading="lazy" /> : <span>{entry.code}</span>}
                 </span>
                 <span className="au-archive__index-name">{entry.shortTitle}</span>
-              </button>
+              </Link>
             );
           })}
         </nav>
@@ -376,20 +304,6 @@ export default function AuArchive() {
         <PageCredit tone="on-dark" className="page-credit--bottom" />
       </div>
 
-      {entryTransitionPhase ? (
-        <div
-          className={`route-transition-overlay route-transition-overlay--archive is-${entryTransitionPhase}`}
-          aria-hidden="true"
-          onAnimationEnd={(event) => {
-            if (event.currentTarget !== event.target) return;
-            if (entryTransitionPhase !== "arriving") return;
-            setEntryTransitionPhase(null);
-          }}
-        >
-          <div className="route-transition-overlay__texture" />
-          <div className="route-transition-overlay__frame" />
-        </div>
-      ) : null}
     </main>
   );
 }

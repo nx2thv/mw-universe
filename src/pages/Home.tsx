@@ -13,7 +13,7 @@ import { supabase } from "../lib/supabaseClients";
 import loop1 from "../../assets/loop1-carousel.jpg";
 import loop2 from "../../assets/loop2-carousel.jpg";
 import loop3 from "../../assets/loop3-carousel.jpg";
-import elephantLoading from "../../assets/lottie/elephant-loading.json";
+import dancingDog from "../../assets/lottie/dancing_dog.json";
 
 type SectionKey = "welcome" | "them" | "universe" | "briefs";
 type DustSpec = {
@@ -787,7 +787,7 @@ export default function Home() {
                 <div className="home-journey-ideas-grid">
                   {ideasLoading ? (
                     <div className="home-journey-ideas-loading" aria-label={t.sections.briefs.loading} role="status">
-                      <Lottie animationData={elephantLoading} loop />
+                      <Lottie animationData={dancingDog} loop />
                     </div>
                   ) : null}
 

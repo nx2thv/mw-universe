@@ -42,25 +42,14 @@ export default function GalleryLightbox({ image, onClose }: Props) {
       aria-label={image.alt}
       onClick={onClose}
     >
-      <div
-        className="gallery-lightbox__dialog"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <button
-          type="button"
-          className="gallery-lightbox__close"
-          aria-label="Close image"
-          onClick={onClose}
-        >
-          X
-        </button>
-
+      <div className="gallery-lightbox__dialog">
         <figure className="gallery-lightbox__figure">
           <div className="gallery-lightbox__frame">
             <img
               src={image.src}
               alt={image.alt}
               className="gallery-lightbox__image"
+              onClick={(event) => event.stopPropagation()}
             />
           </div>
           {image.caption ? (

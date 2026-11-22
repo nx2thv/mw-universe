@@ -55,6 +55,9 @@ const ROUTE_TRANSITION_PATHS = new Set([
     "/brief-opening",
 ]);
 
+function isTransitionPath(pathname: string) {
+    return ROUTE_TRANSITION_PATHS.has(pathname) || /^\/au\/[^/]+\/?$/.test(pathname);
+}
 const HOME_SHELL_BACKGROUND = [
     "radial-gradient(circle at 50% 36%, rgba(128, 106, 80, 0.12), transparent 34%)",
     "radial-gradient(circle at 50% 60%, rgba(0, 0, 0, 0.38), transparent 62%)",
@@ -106,8 +109,8 @@ function shouldAnimatePathChange(fromPathname: string, toPathname: string) {
     const toPath = normalizeTransitionPath(toPathname);
 
     if (fromPath === toPath) return false;
-    if (!ROUTE_TRANSITION_PATHS.has(fromPath)) return false;
-    if (!ROUTE_TRANSITION_PATHS.has(toPath)) return false;
+    if (!isTransitionPath(fromPath)) return false;
+    if (!isTransitionPath(toPath)) return false;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
 
     return true;
@@ -228,7 +231,7 @@ function AppLayout() {
     const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
     const isHomeRoute = normalizedPathname === "/";
     const isStoryRoute = normalizedPathname === "/story";
-    const isAuRoute = normalizedPathname === "/au";
+    const isAuRoute = normalizedPathname === "/au" || normalizedPathname.startsWith("/au/");
     const searchParams = new URLSearchParams(location.search);
     const focusIdeaId = searchParams.get("focusIdea")?.trim();
     const briefHub = focusIdeaId ? getBriefFocusHub(focusIdeaId) : undefined;
@@ -362,7 +365,7 @@ function AppLayout() {
 
             const url = new URL(link.href, window.location.origin);
             if (url.origin !== window.location.origin) return;
-            if (!ROUTE_TRANSITION_PATHS.has(url.pathname)) return;
+            if (!isTransitionPath(url.pathname)) return;
             if (
                 url.pathname === routeLocationRef.current.pathname &&
                 url.search === routeLocationRef.current.search &&
@@ -392,7 +395,7 @@ function AppLayout() {
     return (
         <>
         <ScrollToTop />
-        {(!isBriefFlowRoute || (isBriefOpeningRoute && briefHub)) && !isHomeRoute && (
+        {(!isBriefFlowRoute || (isBriefOpeningRoute && briefHub)) && !isHomeRoute && !isAuRoute && (
             <UniversalTopBar titleDestination={briefHub} />
         )}
         <Routes>
@@ -400,6 +403,7 @@ function AppLayout() {
             <Route path="/ideas" element={<MyCurrentIdeasPage />} />
             <Route path="/story" element={<TheirStory />} />
             <Route path="/au" element={<AuArchive />} />
+            <Route path="/au/:slug" element={<AuArchive />} />
             <Route path="/brief-loading" element={<BriefLoadingPage />} />
             <Route
                 path="/combination"

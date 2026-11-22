@@ -12,7 +12,7 @@ import { useLanguage } from "../LanguageContext";
 import { openBriefDocument } from "../lib/briefLinks";
 import { supabase } from "../lib/supabaseClients";
 import Lottie from "lottie-react";
-import elephantLoading from "../../assets/lottie/elephant-loading.json";
+import dancingDog from "../../assets/lottie/dancing_dog.json";
 import PageCredit from "../components/PageCredit";
 
 type DustSpec = {
@@ -266,7 +266,7 @@ export default function MyCurrentIdeasPage() {
           {loading && (
             <div className="col-span-full flex flex-col items-center justify-center py-10 opacity-90">
               <div className="w-[181px] md:w-[220px] mx-auto flex justify-center">
-                <Lottie animationData={elephantLoading} loop />
+                <Lottie animationData={dancingDog} loop />
               </div>
             </div>
           )}
