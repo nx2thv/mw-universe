@@ -70,7 +70,16 @@ export default function FocusExitNotice({ dialogRef, ideaId, ideaTitle, destinat
       aria-describedby={`${id}-brief ${id}-description`}
     >
       <p className="home-journey-focus-dialog-meta">{t.focusMode} · {ideaId}</p>
-      <h2 id={`${id}-title`}>{notice.title}</h2>
+      <h2
+        id={`${id}-title`}
+        tabIndex={-1}
+        ref={(heading) => {
+          // Use native dialog autofocus; React's autoFocus only focuses form controls.
+          heading?.setAttribute("autofocus", "");
+        }}
+      >
+        {notice.title}
+      </h2>
       <p id={`${id}-brief`}>
         {notice.viewing}{" "}
         <strong>{ideaTitle ? `${ideaId} · ${ideaTitle}` : ideaId}</strong>,

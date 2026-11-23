@@ -644,6 +644,7 @@ const translations = {
 export default function TheirStory() {
   const { language } = useLanguage();
   const storyPaperRef = useRef<HTMLElement | null>(null);
+  const cancelChapterCorrectionRef = useRef<(() => void) | null>(null);
   const [openLetterIndex, setOpenLetterIndex] = useState<number | null>(0);
   const [wallPage, setWallPage] = useState(0);
   const [wallPageSet, setWallPageSet] = useState(0);
@@ -671,7 +672,7 @@ export default function TheirStory() {
       },
       {
         id: "story-archive",
-        label: "West Village",
+        label: "Home",
       },
       {
         id: "story-public-sightings",
@@ -689,10 +690,26 @@ export default function TheirStory() {
 
   function scrollStoryPaperTo(targetId: string) {
     if (typeof window === "undefined") return;
+    cancelChapterCorrectionRef.current?.();
 
     const scrollRoot = storyPaperRef.current ?? document.querySelector<HTMLElement>(".about-story__paper");
     const target = document.getElementById(targetId);
     if (!scrollRoot || !target) return;
+
+    const controller = new AbortController();
+    const correctionTimers: number[] = [];
+    const cancelCorrections = () => {
+      controller.abort();
+      correctionTimers.forEach((timer) => window.clearTimeout(timer));
+      if (cancelChapterCorrectionRef.current === cancelCorrections) {
+        cancelChapterCorrectionRef.current = null;
+      }
+    };
+    cancelChapterCorrectionRef.current = cancelCorrections;
+    for (const event of ["wheel", "touchstart", "pointerdown"]) {
+      scrollRoot.addEventListener(event, cancelCorrections, { passive: true, signal: controller.signal });
+    }
+    window.addEventListener("keydown", cancelCorrections, { signal: controller.signal });
 
     const getTargetTop = () => {
       // Intro includes the panel's top padding below the fixed site header.
@@ -716,10 +733,16 @@ export default function TheirStory() {
       });
     };
 
-    window.setTimeout(correctAfterLayoutSettles, 450);
-    window.setTimeout(correctAfterLayoutSettles, 900);
-    window.setTimeout(correctAfterLayoutSettles, 1400);
+    for (const delay of [450, 900, 1400]) {
+      correctionTimers.push(window.setTimeout(() => {
+        if (controller.signal.aborted) return;
+        correctAfterLayoutSettles();
+        if (delay === 1400) cancelCorrections();
+      }, delay));
+    }
   }
+
+  useEffect(() => () => cancelChapterCorrectionRef.current?.(), []);
 
   useEffect(() => {
     let isMounted = true;

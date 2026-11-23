@@ -1297,6 +1297,10 @@ body {
   text-transform: uppercase;
 }
 
+.home-journey-focus-dialog h2:focus {
+  outline: none;
+}
+
 .home-journey-focus-dialog p {
   margin: 0 0 0.65rem;
   font: 1.06rem / 1.4 "Cormorant Garamond", serif;
@@ -1344,6 +1348,10 @@ body {
 .home-journey-focus-dialog-actions button:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.25em;
+}
+
+.home-journey-focus-dialog-actions button:focus {
+  outline: none;
 }
 
 .home-journey-ideas-state {
