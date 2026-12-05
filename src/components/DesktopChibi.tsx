@@ -1,16 +1,63 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import standingArtwork from "../assets/chibi/desktop-standing.svg?raw";
+import mobileArtwork from "../assets/chibi/mobile-standing.svg?raw";
 import "./desktop-chibi.css";
+
+const desktopQuery = "(min-width: 901px)";
+function subscribeViewport(onChange: () => void) {
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+const isDesktopViewport = () => window.matchMedia(desktopQuery).matches;
 
 export default function DesktopChibi() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const isDesktop = useSyncExternalStore(subscribeViewport, isDesktopViewport, () => true);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || isDesktop) return;
+    const viewport = window.visualViewport;
+    let frame = 0;
+    const updatePosition = () => {
+      frame = 0;
+      // Fixed positioning follows the layout viewport. Compensate when the
+      // visible viewport is shorter, without guessing browser toolbar heights.
+      const bottom = viewport
+        ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)
+        : 0;
+      root.style.setProperty("--chibi-viewport-bottom", `${bottom}px`);
+      const editing = document.activeElement?.matches("input, textarea, select, [contenteditable='true']");
+      root.toggleAttribute("data-viewport-obscured", Boolean(editing || (viewport && viewport.scale > 1.05)));
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updatePosition);
+    };
+    updatePosition();
+    viewport?.addEventListener("resize", scheduleUpdate);
+    viewport?.addEventListener("scroll", scheduleUpdate);
+    window.addEventListener("resize", scheduleUpdate);
+    document.addEventListener("focusin", scheduleUpdate);
+    document.addEventListener("focusout", scheduleUpdate);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      viewport?.removeEventListener("resize", scheduleUpdate);
+      viewport?.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      document.removeEventListener("focusin", scheduleUpdate);
+      document.removeEventListener("focusout", scheduleUpdate);
+      root.style.removeProperty("--chibi-viewport-bottom");
+      root.removeAttribute("data-viewport-obscured");
+    };
+  }, [isDesktop]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
     const activeViewport = window.matchMedia(
-      "(min-width: 901px) and (prefers-reduced-motion: no-preference)",
+      "(prefers-reduced-motion: no-preference)",
     );
     const timers = new Set<number>();
     const between = (min: number, max: number) => min + Math.random() * (max - min);
@@ -88,14 +135,14 @@ export default function DesktopChibi() {
       activeViewport.removeEventListener("change", syncActivity);
       document.removeEventListener("visibilitychange", syncActivity);
     };
-  }, []);
+  }, [isDesktop]);
 
   return (
-    <div ref={rootRef} className="desktop-chibi" aria-hidden="true">
+    <div ref={rootRef} className={isDesktop ? "desktop-chibi" : "mobile-chibi"} aria-hidden="true">
       <div
         className="desktop-chibi__art"
         // Trusted local artwork; inline groups let eyes move independently.
-        dangerouslySetInnerHTML={{ __html: standingArtwork }}
+        dangerouslySetInnerHTML={{ __html: isDesktop ? standingArtwork : mobileArtwork }}
       />
     </div>
   );
