@@ -10,6 +10,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { LanguageProvider } from "../LanguageContext";
 import UniversalTopBar from "../components/UniversalTopBar";
 import Footer from "../components/Footer";
+import DesktopChibi from "../components/DesktopChibi";
 import type { RouteTransitionTone } from "../lib/routeTransitions";
 import { getBriefFocusHub } from "../lib/briefFocus";
 
@@ -413,6 +414,7 @@ function AppLayout() {
             <Route path=":id" element={<BriefPage />} />
         </Routes>
         {!isBriefFlowRoute && !isFooterlessRoute && <Footer />}
+        <DesktopChibi />
         <RouteTransitionOverlay
             transition={activeTransition}
             onArriveEnd={() => setRouteTransition(null)}
