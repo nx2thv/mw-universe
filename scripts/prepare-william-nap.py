@@ -1,0 +1,47 @@
+import xml.etree.ElementTree as E
+from copy import deepcopy
+from math import radians,cos,sin
+from pathlib import Path
+ns='http://www.w3.org/2000/svg';E.register_namespace('',ns);E.register_namespace('xlink','http://www.w3.org/1999/xlink')
+def node(r,id):return next(n for n in r.iter()if n.attrib.get('id')==id)
+def group(**attrs):return E.Element('{'+ns+'}g',attrs)
+root=E.Element('{'+ns+'}svg',{'width':'104','height':'190','viewBox':'0 0 104 190','fill':'none','xmlns':ns})
+for pose,file,who,offset in [('standing','src/assets/chibi/desktop-standing.svg','william','-223 -46'),('sitting','public/chibi/william-sitting.svg','william-sitting_2','-48 -4'),('sleeping','public/chibi/william-sleeping.svg','william-sleeping_2','-48 -4')]:
+ source=E.parse(file).getroot();outer=group(**{'data-pose':pose});art=group(transform='translate('+offset+')');art.append(deepcopy(node(source,who)));outer.append(art)
+ for d in source:
+  if d.tag.endswith('}defs'):art.append(deepcopy(d))
+ if pose!='standing':
+  ex=node(art,'william-expressions');ex[0].set('data-face','awake'if pose=='sitting'else'asleep')
+  state='sleepy'if pose=='sitting'else'waking';f=E.parse('public/chibi/william-face-'+state+'.svg').getroot()
+  # Expression exports reuse generic Vector IDs from the body export.
+  face_ids={n.attrib['id']:state+'-'+n.attrib['id']for n in f.iter()if'id'in n.attrib}
+  for n in f.iter():
+   for k,v in list(n.attrib.items()):
+    if k=='id':n.set(k,face_ids[v]);continue
+    for old,new in face_ids.items():
+     v=v.replace('url(#'+old+')','url(#'+new+')')
+     if v=='#'+old:v='#'+new
+    n.set(k,v)
+  if pose=='sitting':transform='translate(48 12)'
+  else:
+   face=node(art,'william-head');cx=float(face.attrib['cx']);cy=float(face.attrib['cy']);a=radians(-8);c=cos(a);s=sin(a)
+   tx=cx-(c*52-s*68.4);ty=cy-(s*52+c*68.4)
+   transform=f'matrix({c} {s} {-s} {c} {tx} {ty})'
+  overlay=group(transform=transform,**{'data-face':state})
+  for ch in f:overlay.append(deepcopy(ch))
+  ex.append(overlay)
+ # Every inline pose gets unique IDs, including mask and clip references.
+ ids={n.attrib['id']:'nap-'+pose+'-'+n.attrib['id']for n in outer.iter()if'id'in n.attrib}
+ for n in outer.iter():
+  for k,v in list(n.attrib.items()):
+   if k=='id':n.set(k,ids[v]);continue
+   for old,new in ids.items():
+    v=v.replace('url(#'+old+')','url(#'+new+')')
+    if v=='#'+old:v='#'+new
+   n.set(k,v)
+ root.append(outer)
+E.indent(root)
+# ElementTree already emits the SVG namespace.
+root.attrib.pop('xmlns',None)
+E.ElementTree(root).write('src/assets/chibi/william-nap.svg',encoding='unicode')
+print('Created layered William nap sprite from existing artwork')

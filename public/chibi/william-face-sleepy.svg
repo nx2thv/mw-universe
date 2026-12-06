@@ -1,0 +1,14 @@
+<svg width="104" height="120" viewBox="0 0 104 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="sleepy">
+<g id="brows">
+<path id="Vector" d="M32 60C35.3333 59.3333 38.6667 59.3333 42 60M62 60C65.3333 59.3333 68.6667 59.3333 72 60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#CB9944"/>
+</g>
+<g id="eyes">
+<path id="Vector_2" d="M34 69C36.6667 73.6667 39.3333 73.6667 42 69H34ZM63 69C65.6667 73.6667 68.3333 73.6667 71 69H63Z" fill="#8FB4C9"/>
+<path id="Vector_3" d="M34 69H42M63 69H71" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#483B35"/>
+</g>
+<g id="mouth">
+<path id="Vector_4" d="M49 85C51 85.6667 53 85.6667 55 85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#483B35"/>
+</g>
+</g>
+</svg>

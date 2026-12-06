@@ -1,0 +1,93 @@
+<svg width="221" height="220" viewBox="0 0 221 220" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="marcus-sleeping">
+<g id="marcus-sleeping_2">
+<g id="marcus-body-seated">
+<g id="marcus-neck">
+<path id="Vector" d="M88 115H112L114 128H86L88 115Z" fill="#DCA888"/>
+</g>
+<ellipse id="marcus-ground-shadow" cx="102" cy="191" rx="43" ry="4" fill="#EAE0D6"/>
+<g id="marcus-trouser-leg-left">
+<path id="Vector_2" d="M79 152L100 155L95 178H65L70 161C71.3333 156.333 74.3333 153.333 79 152Z" fill="#54545C"/>
+</g>
+<g id="marcus-trouser-leg-right">
+<path id="Vector_3" d="M103 155L123 152C128.333 154 131.667 157 133 161L139 178H109L103 155Z" fill="#54545C"/>
+</g>
+<g id="marcus-shoe-left">
+<path id="Vector_4" d="M68 172C66 172 65 173.333 65 176V189C65 191 66 192 68 192H92C94 192 95 191 95 189V176C95 173.333 94 172 92 172H68Z" fill="#353338"/>
+<path id="Vector_5" d="M69 176H91M69 187H91" stroke-linecap="round" stroke="#504D54"/>
+</g>
+<g id="marcus-shoe-right">
+<path id="Vector_6" d="M112 172C110 172 109 173.333 109 176V189C109 191 110 192 112 192H136C138 192 139 191 139 189V176C139 173.333 138 172 136 172H112Z" fill="#353338"/>
+<path id="Vector_7" d="M113 176H135M113 187H135" stroke-linecap="round" stroke="#504D54"/>
+</g>
+<g id="marcus-shirt">
+<path id="Vector_8" d="M87 122C77 121.333 69.6667 124.333 65 131L62 142L76 148L78 158C93.3333 161.333 108.667 161.333 124 158L127 148L140 141L136 129C130.667 123 123 120.667 113 122C104.333 128 95.6667 128 87 122Z" fill="#41434A"/>
+</g>
+<g id="marcus-shirt-fold">
+<path id="Vector_9" d="M81 155C94.3333 157.667 107.667 157.667 121 155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#616169"/>
+</g>
+<g id="marcus-forearm-right">
+<path id="Vector_10" d="M65 141L77 145L76 159L80 163C82 166.333 81.3333 169 78 171C73.3333 173 69.6667 171.667 67 167L63 159L65 141Z" fill="#DCA888"/>
+</g>
+<g id="marcus-forearm-left">
+<path id="Vector_11" d="M127 145L139 141L141 159L137 167C134.333 171.667 130.667 173 126 171C122.667 169 122 166.333 124 163L128 159L127 145Z" fill="#DCA888"/>
+</g>
+<g id="marcus-left-arm-tattoo">
+<path id="Vector_12" d="M132 147L136 151L132 155M132 158L138 160M129 164L134 166" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#6F7370"/>
+</g>
+<g id="marcus-trouser-folds">
+<path id="Vector_13" d="M76 163L91 165M113 165L128 163" stroke-width="1.2" stroke-linecap="round" stroke="#45454D"/>
+</g>
+</g>
+<g id="marcus-head-rig">
+<ellipse id="marcus-ear-left" cx="62.3539" cy="76.6938" rx="7.6" ry="10.8" transform="rotate(7 62.3539 76.6938)" fill="#DCA888"/>
+<ellipse id="marcus-ear-right" cx="136.199" cy="85.7609" rx="7.6" ry="10.8" transform="rotate(7 136.199 85.7609)" fill="#DCA888"/>
+<rect id="marcus-head" x="68.0784" y="39.9174" width="72.8" height="75.2" rx="27.2" transform="rotate(7 68.0784 39.9174)" fill="#DCA888"/>
+<ellipse id="marcus-blush-left" cx="75.4348" cy="91.5991" rx="7.2" ry="3.2" transform="rotate(7 75.4348 91.5991)" fill="#ECA39C"/>
+<ellipse id="marcus-blush-right" cx="121.489" cy="97.2538" rx="7.2" ry="3.2" transform="rotate(7 121.489 97.2538)" fill="#ECA39C"/>
+<g id="marcus-beard">
+<path id="marcus-beard-shape" d="M65.3909 81.4998L69.9742 90.1226C70.9867 99.3817 75.1984 104.466 82.6094 105.376L90.1457 103.077L102.85 104.637L109.607 108.691C118.866 107.679 125.041 103.332 128.134 95.6517L133.678 89.8844L128.065 109.345C121.935 119.877 110.601 124.665 94.0606 123.708C77.9105 119.576 68.0383 112.453 64.4441 102.34L65.3909 81.4998Z" fill="#332F31"/>
+</g>
+<g id="marcus-hair">
+<g id="marcus-hair-cap">
+<g id="marcus-hair-cap-shape">
+<use xlink:href="#stroke0_35_192" fill="#332F31"/>
+<mask id="stroke1_35_192" fill="white">
+<use xlink:href="#stroke0_35_192"/>
+</mask>
+<path d="M61.8105 77.8361L61.0718 57.5952C59.4555 44.5006 65.7566 36.9456 79.9749 34.93L75.9906 27.9927C87.9058 31.6051 98.1261 31.5166 106.651 27.7274L102.598 34.4837C114.959 30.0907 125.908 30.6291 135.446 36.0989L129.999 41.0722C141.58 43.0315 145.764 50.5306 142.551 63.5696L133.079 88.1988L129.276 73.2237L131.225 57.3429C110.664 62.8784 91.8395 60.8357 74.7513 51.2148L71.8124 68.5861L61.8105 77.8361Z" stroke-width="1.6" stroke="black" mask="url(#stroke1_35_192)"/>
+</g>
+</g>
+<g id="marcus-swept-lock-one">
+<path id="marcus-swept-lock-one-shape" d="M74.1383 43.0794C84.2611 43.785 93.6827 41.4491 102.403 36.0718C96.4039 45.5446 87.8135 49.8632 76.632 49.0276L74.1383 43.0794Z" fill="#514649"/>
+</g>
+<g id="marcus-swept-lock-two">
+<path id="marcus-swept-lock-two-shape" d="M93.4043 50.281C107.363 50.3829 118.702 47.7451 127.422 42.3678C120.894 51.7756 110.683 56.1639 96.7895 55.5327L93.4043 50.281Z" fill="#514649"/>
+</g>
+</g>
+<g id="marcus-scars">
+<g id="Group">
+<path id="Vector_14" d="M83.1499 63.2279C83.5377 66.6338 83.7276 70.2842 83.7195 74.1789M127.422 110.475C123.649 105.646 121.463 98.8291 120.865 90.024M94.9461 91.879C93.6286 94.4039 92.8375 97.5644 92.5729 101.36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A76D59"/>
+<path id="Vector_15" d="M83.1499 63.2279C83.5377 66.6338 83.7276 70.2842 83.7195 74.1789M127.422 110.475C123.649 105.646 121.463 98.8291 120.865 90.024M94.9461 91.879C93.6286 94.4039 92.8375 97.5644 92.5729 101.36" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke="#F3CDB3"/>
+</g>
+</g>
+<g id="marcus-expressions">
+<g id="asleep">
+<g id="marcus-brows-asleep">
+<path id="marcus-brows-shape" d="M79.8503 68.767L90.6744 72.5141M109.731 74.854L121.14 73.8368" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#332F31"/>
+</g>
+<g id="marcus-face-sleeping">
+<g id="Group_2">
+<path id="Vector_16" d="M80.5193 79.7303C82.9711 81.6433 85.6179 81.9683 88.4597 80.7052M109.899 83.3376C112.35 85.2506 114.997 85.5756 117.839 84.3125" stroke-width="1.8" stroke-linecap="round" stroke="#42332E"/>
+<path id="Vector_17" d="M93.3079 97.0177C95.8572 98.1367 98.5039 98.4617 101.248 97.9926" stroke-width="1.8" stroke-linecap="round" stroke="#42332E"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<path id="stroke0_35_192" d="M61.8105 77.8361L61.0718 57.5952C59.4555 44.5006 65.7566 36.9456 79.9748 34.93L75.9906 27.9927C87.9058 31.6051 98.1261 31.5166 106.651 27.7274L102.598 34.4837C114.959 30.0907 125.908 30.6291 135.446 36.0989L129.999 41.0722C141.58 43.0315 145.764 50.5306 142.551 63.5696L133.079 88.1988L129.276 73.2237L131.225 57.3429C110.664 62.8784 91.8395 60.8357 74.7513 51.2148L71.8124 68.5861L61.8105 77.8361Z"/>
+</defs>
+</svg>

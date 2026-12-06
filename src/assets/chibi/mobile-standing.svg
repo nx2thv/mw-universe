@@ -17,7 +17,7 @@
 <g id="marcus-shirt-fold">
 <path id="marcus-shirt-fold-shape" d="M136.6 188.5C149.4 189.833 161.933 189.833 174.2 188.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#616169" />
 </g>
-<g id="marcus-sleeve-ink">
+<g id="marcus-sleeve-ink" transform="translate(309.2 0) scale(-1 1)" data-anatomical-side="left">
 <path id="marcus-sleeve-ink-shape" d="M121.4 169.5C124.067 170.833 124.6 173.333 123 177M121.4 175L126.2 179M120.6 180.5L126.2 181.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#65605B" />
 </g>
 </g>
@@ -76,7 +76,7 @@
 <path id="marcus-mouth-kiss-shape" d="M160.982 138.799C166.582 137.756 168.822 138.489 167.702 140.999C167.355 142.969 165.212 143.607 161.272 142.912C165.752 144.379 167.104 146.31 165.328 148.704C163.784 149.786 161.814 149.439 159.419 147.662" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A15F5D" />
 </g>
 </g>
-</g></g>
+</g><g id="marcus-scars" transform="matrix(1.00000000 0.00000000 0.00000000 1.00000000 20.00000000 -5.00000000)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g id="marcus-scar-right-eyebrow"><path d="M 116.8 98.5 Q 118 103.5 118.7 109.3" stroke="#A76D59" stroke-width="2.2" /><path d="M 116.8 98.5 Q 118 103.5 118.7 109.3" stroke="#F3CDB3" stroke-width="1.15" /></g><g id="marcus-scar-left-jaw"><path d="M 166.5 140 Q 160 133.5 157.5 120.5" stroke="#A76D59" stroke-width="2.2" /><path d="M 166.5 140 Q 160 133.5 157.5 120.5" stroke="#F3CDB3" stroke-width="1.15" /></g><g id="marcus-scar-right-lip"><path d="M 132 125.5 Q 130.5 129.5 130.8 135.2" stroke="#A76D59" stroke-width="2.2" /><path d="M 132 125.5 Q 130.5 129.5 130.8 135.2" stroke="#F3CDB3" stroke-width="1.15" /></g></g></g>
 </g></g>
 <g id="william">
 <g id="mobile-william-motion"><g id="william-body">
@@ -137,7 +137,7 @@
 <g id="william-brows">
 <path id="william-brows-shape" d="M245 109.5C248.2 107.9 251.4 107.633 254.6 108.7M274.6 108.7C277.8 107.633 281 107.9 284.2 109.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#C89444" />
 </g>
-<circle id="william-beauty-mark" cx="290.643" cy="122.376" r="1.08" fill="#42332E" />
+<circle id="william-beauty-mark" cx="245.20000" cy="126.70000" r="1.08" fill="#42332E" />
 <g id="william-earring-left">
 <path id="william-earring-left-shape" d="M227.4 123.1V130.3M230.6 125.5V130.3M301.8 123.1V130.3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#B59259" />
 </g>

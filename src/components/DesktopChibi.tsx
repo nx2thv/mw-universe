@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import standingArtwork from "../assets/chibi/desktop-standing.svg?raw";
 import mobileArtwork from "../assets/chibi/mobile-standing.svg?raw";
+import WilliamNapDemo from "./WilliamNapDemo";
 import "./desktop-chibi.css";
 
 const desktopQuery = "(min-width: 901px)";
@@ -124,7 +125,8 @@ export default function DesktopChibi() {
       blink("marcus");
       blink("william");
       glance();
-      kiss(true);
+      // Desktop is testing William's solo nap. Keep the mobile kiss loop intact.
+      if (!isDesktop) kiss(true);
     };
 
     syncActivity();
@@ -138,12 +140,13 @@ export default function DesktopChibi() {
   }, [isDesktop]);
 
   return (
-    <div ref={rootRef} className={isDesktop ? "desktop-chibi" : "mobile-chibi"} aria-hidden="true">
+    <div ref={rootRef} className={isDesktop ? "desktop-chibi" : "mobile-chibi"} data-nap-demo={isDesktop ? "true" : undefined} aria-hidden="true">
       <div
         className="desktop-chibi__art"
         // Trusted local artwork; inline groups let eyes move independently.
         dangerouslySetInnerHTML={{ __html: isDesktop ? standingArtwork : mobileArtwork }}
       />
+      {isDesktop && <WilliamNapDemo />}
     </div>
   );
 }

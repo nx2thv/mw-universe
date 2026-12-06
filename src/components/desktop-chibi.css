@@ -4,12 +4,13 @@
 
 @media (min-width: 901px) {
   .desktop-chibi {
+    --chibi-size: clamp(130px, 11vw, 164px);
     display: block;
     position: fixed;
     right: max(1.25rem, env(safe-area-inset-right, 0px));
     bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
     z-index: 50;
-    width: clamp(130px, 11vw, 164px);
+    width: var(--chibi-size);
     pointer-events: none;
     user-select: none;
   }
@@ -248,4 +249,103 @@
 
 .mobile-chibi:is([data-kiss="lean"], [data-kiss="kiss"]) :is(#marcus-head-rig, #william-head-rig) {
   transform: rotate(10deg);
+}
+
+/* Solo desktop nap test. Movement is on an HTML wrapper, so SVG scaling does
+   not turn a viewport-wide trip into a different distance on every screen. */
+.desktop-chibi[data-nap-demo] #william {
+  visibility: hidden;
+}
+
+.william-nap-demo {
+  position: fixed;
+  right: calc(max(1.25rem, env(safe-area-inset-right, 0px)) - var(--chibi-size) * 7 / 235);
+  bottom: calc(max(1.5rem, env(safe-area-inset-bottom, 0px)) + var(--chibi-size) * 4 / 235);
+  width: calc(var(--chibi-size) * 104 / 235);
+  --nap-destination: min(0px, calc(-100vw + max(1.25rem, env(safe-area-inset-right, 0px)) + 1.25rem + var(--chibi-size) * 97 / 235));
+  transform: translateX(0);
+}
+
+.william-nap-demo:not([data-stage="standing"]) {
+  transform: translateX(var(--nap-destination));
+}
+
+.william-nap-demo[data-stage="walking"] {
+  transition: transform var(--nap-travel-time, 18s) linear;
+}
+
+.william-nap-demo__sprite svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.william-nap-demo [data-pose],
+.william-nap-demo [data-face] {
+  display: none;
+}
+
+.william-nap-demo:is([data-stage="standing"], [data-stage="walking"], [data-stage="arrived"], [data-stage="standing-away"]) [data-pose="standing"],
+.william-nap-demo:is([data-stage="sitting"], [data-stage="sleepy"], [data-stage="awake"]) [data-pose="sitting"],
+.william-nap-demo:is([data-stage="asleep"], [data-stage="waking"]) [data-pose="sleeping"],
+.william-nap-demo:is([data-stage="sitting"], [data-stage="awake"]) [data-face="awake"],
+.william-nap-demo[data-stage="sleepy"] [data-face="sleepy"],
+.william-nap-demo[data-stage="asleep"] [data-face="asleep"],
+.william-nap-demo[data-stage="waking"] [data-face="waking"] {
+  display: inline;
+}
+
+.william-nap-demo #nap-standing-william-face-kiss {
+  display: none;
+}
+
+.william-nap-demo[data-stage="walking"] .william-nap-demo__sprite {
+  animation: william-shuffle 500ms ease-in-out infinite;
+}
+
+.william-nap-demo[data-stage="sleepy"] #nap-sitting-william-head-rig {
+  transform-box: view-box;
+  transform-origin: 100px 120px;
+  transform: rotate(-4deg);
+  transition: transform 2800ms ease-in-out;
+}
+
+.william-nap-demo[data-stage="asleep"] .william-nap-demo__sprite {
+  animation: william-sleep-breathe 3800ms ease-in-out infinite;
+}
+
+.william-nap-demo[data-blink]:is([data-stage="standing"], [data-stage="walking"], [data-stage="arrived"], [data-stage="standing-away"]) #nap-standing-william-eyes-open,
+.william-nap-demo[data-blink]:is([data-stage="sitting"], [data-stage="awake"]) #nap-sitting-william-eyes-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(.08);
+}
+
+.william-nap-demo__z {
+  position: absolute;
+  top: 0;
+  right: 10%;
+  font: 500 12px Georgia, serif;
+  color: #dfc6a1;
+  opacity: 0;
+}
+
+.william-nap-demo[data-stage="asleep"] .william-nap-demo__z {
+  animation: william-sleep-z 8000ms ease-out infinite;
+}
+
+@keyframes william-shuffle {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-2px) rotate(1deg); }
+}
+
+@keyframes william-sleep-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1px); }
+}
+
+@keyframes william-sleep-z {
+  0%, 65% { opacity: 0; transform: translateY(0); }
+  73% { opacity: .8; }
+  95%, 100% { opacity: 0; transform: translateY(-10px); }
 }
