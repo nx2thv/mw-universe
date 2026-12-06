@@ -19,20 +19,24 @@
           <g id="marcus-nap-standing-marcus-shoe-right">
             <path id="marcus-nap-standing-marcus-shoe-right-shape" d="M140.6 224H160.6C165.933 225.333 168.333 227.333 167.8 230H139.8L140.6 224Z" fill="#353338" />
           </g>
-          <g id="marcus-nap-standing-marcus-arm-left">
-            <path id="marcus-nap-standing-marcus-arm-left-shape" d="M101.4 166.5C96.6 173.167 95.5333 180.333 98.2 188C99.8 191 102.733 191.5 107 189.5L112.6 171.5L101.4 166.5Z" fill="#DCA888" />
+          <g data-standing-arm="left">
+            <g id="marcus-nap-standing-marcus-arm-left">
+              <path id="marcus-nap-standing-marcus-arm-left-shape" d="M101.4 166.5C96.6 173.167 95.5333 180.333 98.2 188C99.8 191 102.733 191.5 107 189.5L112.6 171.5L101.4 166.5Z" fill="#DCA888" />
+            </g>
           </g>
-          <g id="marcus-nap-standing-marcus-arm-right">
-            <path id="marcus-nap-standing-marcus-arm-right-shape" d="M167.8 166.5C173.133 173.167 174.733 180.333 172.6 188C171 191 168.067 191.5 163.8 189.5L158.2 171.5L167.8 166.5Z" fill="#DCA888" />
+          <g data-standing-arm="right">
+            <g id="marcus-nap-standing-marcus-arm-right">
+              <path id="marcus-nap-standing-marcus-arm-right-shape" d="M167.8 166.5C173.133 173.167 174.733 180.333 172.6 188C171 191 168.067 191.5 163.8 189.5L158.2 171.5L167.8 166.5Z" fill="#DCA888" />
+            </g>
+            <g id="marcus-nap-standing-marcus-sleeve-ink" transform="translate(269.2 0) scale(-1 1)" data-anatomical-side="left">
+              <path id="marcus-nap-standing-marcus-sleeve-ink-shape" d="M101.4 174.5C104.067 175.833 104.6 178.333 103 182M101.4 180L106.2 184M100.6 185.5L106.2 186.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#65605B" />
+            </g>
           </g>
           <g id="marcus-nap-standing-marcus-torso">
             <path id="marcus-nap-standing-marcus-torso-shape" d="M122.2 158.5C113.133 157.5 105.933 159 100.6 163L95.8 172.5L110.2 177L113.4 197H157.4L161.4 177L175 172.5L169.4 163.5C163.533 159.5 155.8 157.833 146.2 158.5C138.733 163.167 130.733 163.167 122.2 158.5Z" fill="#41434A" />
           </g>
           <g id="marcus-nap-standing-marcus-shirt-fold">
             <path id="marcus-nap-standing-marcus-shirt-fold-shape" d="M116.6 193.5C129.4 194.833 141.933 194.833 154.2 193.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#616169" />
-          </g>
-          <g id="marcus-nap-standing-marcus-sleeve-ink" transform="translate(269.2 0) scale(-1 1)" data-anatomical-side="left">
-            <path id="marcus-nap-standing-marcus-sleeve-ink-shape" d="M101.4 174.5C104.067 175.833 104.6 178.333 103 182M101.4 180L106.2 184M100.6 185.5L106.2 186.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#65605B" />
           </g>
         </g>
         <g id="marcus-nap-standing-marcus-head-rig">
@@ -47,9 +51,9 @@
           <g id="marcus-nap-standing-marcus-hair">
             <g id="marcus-nap-standing-marcus-hair-cap">
               <g id="marcus-nap-standing-marcus-hair-cap-shape">
-                <use xlink:href="#stroke0_18_2" fill="#332F31" />
+                <use xlink:href="#marcus-nap-standing-stroke0_18_2" fill="#332F31" />
                 <mask id="marcus-nap-standing-stroke1_18_2" fill="white">
-                  <use xlink:href="#stroke0_18_2" />
+                  <use xlink:href="#marcus-nap-standing-stroke0_18_2" />
                 </mask>
                 <path d="M97.4 115.6L94.2 95.5999C91 82.7999 96.3333 74.5332 110.2 70.7999L105.4 64.3999C117.667 66.5332 127.8 65.1999 135.8 60.3999L132.6 67.5999C144.333 61.7332 155.267 60.9332 165.4 65.1999L160.6 70.7999C172.333 71.3332 177.4 78.2666 175.8 91.5999L169.4 117.2L163.8 102.8V86.7999C144.067 94.7999 125.133 95.0666 107 87.5999L106.2 105.2L97.4 115.6Z" stroke-width="1.6" stroke="black" mask="url(#marcus-nap-standing-stroke1_18_2)" />
               </g>
@@ -104,8 +108,21 @@
               <path d="M 132 125.5 Q 130.5 129.5 130.8 135.2" stroke="#F3CDB3" stroke-width="1.15" />
             </g>
           </g>
+          <g id="marcus-nap-standing-soft-marcus-face-kiss" transform="matrix(0.98480316 -0.17364662 0.17365680 0.98483534 -47.63890215 18.26008767)" data-soft-eyes="true">
+            <g id="marcus-nap-standing-soft-marcus-eyes-closed">
+              <g id="marcus-nap-standing-soft-marcus-closed-eye-left">
+                <path id="marcus-nap-standing-soft-marcus-closed-eye-left-shape" d="M138.967 119.686C143.601 116.441 147.54 117.136 150.784 121.77" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
+              </g>
+              <g id="marcus-nap-standing-soft-marcus-closed-eye-right">
+                <path id="marcus-nap-standing-soft-marcus-closed-eye-right-shape" d="M175.405 126.111C180.039 122.866 183.978 123.561 187.222 128.195" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
+              </g>
+            </g>
+          </g>
         </g>
       </g>
+      <defs>
+        <path id="marcus-nap-standing-stroke0_18_2" d="M97.4 115.6L94.2 95.5999C91 82.7999 96.3333 74.5332 110.2 70.7999L105.4 64.3999C117.667 66.5332 127.8 65.1999 135.8 60.3999L132.6 67.5999C144.333 61.7332 155.267 60.9332 165.4 65.1999L160.6 70.7999C172.333 71.3332 177.4 78.2666 175.8 91.5999L169.4 117.2L163.8 102.8V86.7999C144.067 94.7999 125.133 95.0666 107 87.5999L106.2 105.2L97.4 115.6Z" />
+      </defs>
     </g>
   </g>
   <g data-pose="sitting">

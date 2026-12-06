@@ -9,20 +9,23 @@ type WalkPurpose = "roam" | "findPartner" | "join";
 export const behaviour = {
   decision: [3, 7],
   speed: [32, 44],
-  sleepDuration: [30, 55],
-  passiveFatigueSeconds: 22,
-  seatedFatigueSeconds: 7,
+  sleepDuration: [30, 120],
+  restAt: 15,
+  fatigue: { roam: 1, solo: 2, couple: 3 },
+  shortRestRecovery: 5,
+  choices: {
+    william: { idle: .25, roam: .42, solo: .18, partner: .15 },
+    marcus: { idle: .48, roam: .1, solo: .12, partner: .3 },
+  },
   encounterWidths: 1.7,
   coupleCooldown: [20, 36],
   joinChance: { william: .9, marcus: .8 },
 } as const;
 
 export function sleepChance(tiredness: number, besideSleepingPartner = false) {
-  const effective = tiredness + (besideSleepingPartner ? 5 : 0);
-  if (effective < 10) return 0;
-  if (effective < 15) return .04 + (effective - 10) * .04;
-  if (effective < 20) return .3 + (effective - 15) * .1;
-  return .9;
+  if (besideSleepingPartner) return Math.min(.9, .25 + tiredness * .03);
+  if (tiredness < behaviour.restAt) return 0;
+  return Math.min(.85, .6 + (tiredness - behaviour.restAt) * .025);
 }
 
 export type Companion = {
@@ -95,8 +98,20 @@ export class ChibiWorld {
     return range[0] + this.random() * (range[1] - range[0]);
   }
 
+  get minX() {
+    return Math.max(20, this.width / 2);
+  }
+
+  get maxX() {
+    return Math.max(this.minX, this.width - 20 - this.spriteWidth);
+  }
+
   private bound(x: number) {
-    return clamp(x, 20, Math.max(20, this.width - 20 - this.spriteWidth));
+    return clamp(x, this.minX, this.maxX);
+  }
+
+  private seat(sleeper: Companion, visitor: Companion) {
+    return chooseSleepSide(sleeper.x, visitor.x, this.spriteWidth, this.width, this.minX);
   }
 
   partner(actor: Companion) {
@@ -117,6 +132,10 @@ export class ChibiWorld {
   }
 
   private idle(actor: Companion) {
+    if (actor.tiredness >= behaviour.restAt) {
+      this.sit(actor);
+      return;
+    }
     this.enter(actor, "idle");
     actor.decisionIn = this.between(behaviour.decision);
   }
@@ -130,8 +149,9 @@ export class ChibiWorld {
   }
 
   private roam(actor: Companion) {
-    // Usually explore a local stretch, occasionally cross the footer.
-    const span = this.random() < .25 ? this.width * .65 : this.between([90, 280]);
+    // Explore the right half only; distance scales with the current viewport.
+    const available = this.maxX - this.minX;
+    const span = this.between([available * .18, available * .9]);
     const direction = this.random() < .5 ? -1 : 1;
     let target = this.bound(actor.x + span * direction);
     if (Math.abs(target - actor.x) < 30) target = this.bound(actor.x - span * direction);
@@ -145,24 +165,32 @@ export class ChibiWorld {
     actor.lastSolo = actor.soloAction;
     actor.soloDuration = actor.soloAction === "look" ? (actor.name === "marcus" ? 6.5 : 4.5) : 3.6;
     this.enter(actor, "solo");
-    actor.tiredness += 1;
   }
 
   private sit(actor: Companion) {
     this.enter(actor, "sitting");
     // Joining while fresh means sitting awake longer than joining exhausted.
-    const bonus = this.partner(actor).state === "asleep" ? 5 : 0;
-    actor.decisionIn = actor.tiredness + bonus >= 18 ? this.between([1.5, 3]) : this.between([6, 12]);
+    const joining = this.partner(actor).state === "asleep";
+    actor.decisionIn = joining
+      ? actor.tiredness >= behaviour.restAt ? this.between([1.5, 3]) : this.between([6, 12])
+      : this.between([3, 7]);
+  }
+
+  private chargeWalk(actor: Companion) {
+    // Completed or interrupted trips cost once, regardless of their length.
+    if (actor.walkDistance > .5) actor.tiredness += behaviour.fatigue.roam;
+    actor.walkDistance = 0;
   }
 
   private notice(actor: Companion, join: boolean) {
+    if (actor.state === "walking") this.chargeWalk(actor);
     this.enter(actor, "noticing");
     actor.noticingSleep = join;
     actor.decisionIn = this.between([1.8, 3.2]);
   }
 
   private finishWalk(actor: Companion) {
-    actor.tiredness += actor.walkDistance > 220 ? 4 : 2;
+    this.chargeWalk(actor);
     if (actor.walkPurpose === "join" && this.partner(actor).state === "asleep") {
       this.sit(actor);
     } else {
@@ -197,25 +225,26 @@ export class ChibiWorld {
 
   private decide(actor: Companion) {
     const partner = this.partner(actor);
-    if (actor.sleepCooldown <= 0 && this.random() < sleepChance(actor.tiredness)) {
+    if (actor.tiredness >= behaviour.restAt) {
       this.sit(actor);
       return;
     }
     if (this.encounter(actor)) return;
     const roll = this.random();
-    if (roll < .4) this.idle(actor);
-    else if (roll < .65) this.roam(actor);
-    else if (roll < .8) this.solo(actor);
-    else if (canMeet(partner) || partner.state === "asleep") {
+    const weights = behaviour.choices[actor.name];
+    if (roll < weights.idle) this.idle(actor);
+    else if (roll < weights.idle + weights.roam) this.roam(actor);
+    else if (roll < weights.idle + weights.roam + weights.solo) this.solo(actor);
+    else {
       if (this.distance() <= this.spriteWidth * behaviour.encounterWidths) {
         if (actor.cooldown <= 0 && partner.cooldown <= 0 && canMeet(partner)) this.startCouple();
-        else this.solo(actor);
+        else this.idle(actor);
       } else {
         // Walk toward him first. No couple event is reserved at a distance.
         const side = actor.x < partner.x ? -1 : 1;
         this.walk(actor, partner.x + side * this.spriteWidth * 1.15, "findPartner");
       }
-    } else this.roam(actor);
+    }
   }
 
   /** Returns false for distant, sleeping, or busy actors, even if requested. */
@@ -227,7 +256,19 @@ export class ChibiWorld {
     const choices: CoupleAction[] = ["kiss", "lean", "poke"];
     const options = choices.filter((choice) => choice !== this.lastCouple);
     const selected = kind ?? options[Math.floor(this.random() * options.length)];
-    const target = chooseSleepSide(marcus.x, william.x, this.spriteWidth, this.width);
+    // Finishing a walk at the threshold means taking a seat before another act.
+    const walkers = Object.values(this.actors).filter((actor) => actor.state === "walking");
+    const tired = Object.values(this.actors).filter((actor) => actor.tiredness
+      + (actor.state === "walking" && actor.walkDistance > .5 ? behaviour.fatigue.roam : 0) >= behaviour.restAt);
+    if (tired.length) {
+      tired.forEach((actor) => {
+        if (actor.state === "walking") this.chargeWalk(actor);
+        this.sit(actor);
+      });
+      return false;
+    }
+    walkers.forEach((actor) => this.chargeWalk(actor));
+    const target = this.seat(marcus, william);
     this.event = {
       kind: selected, time: 0,
       duration: selected === "lean" ? this.between([10, 15]) : selected === "kiss" ? 8 : 7.5,
@@ -236,7 +277,6 @@ export class ChibiWorld {
     };
     this.lastCouple = selected;
     Object.values(this.actors).forEach((actor) => {
-      if (actor.state === "walking") actor.tiredness += actor.walkDistance > 220 ? 4 : 2;
       this.enter(actor, "couple");
     });
     return true;
@@ -256,8 +296,6 @@ export class ChibiWorld {
     }
     if (actor.state === "asleep") {
       actor.tiredness = Math.max(0, actor.tiredness - dt * actor.sleepFatigue / actor.sleepDuration);
-    } else if (actor.state !== "waking" && actor.state !== "awake") {
-      actor.tiredness = Math.min(35, actor.tiredness + dt / (isSeated(actor) ? behaviour.seatedFatigueSeconds : behaviour.passiveFatigueSeconds));
     }
     switch (actor.state) {
       case "idle":
@@ -266,25 +304,38 @@ export class ChibiWorld {
         break;
       case "walking": {
         if (actor.walkPurpose === "join" && partner.state !== "asleep") {
+          this.chargeWalk(actor);
           this.idle(actor);
           break;
+        }
+        if (actor.walkPurpose === "findPartner") {
+          const side = actor.x < partner.x ? -1 : 1;
+          actor.targetX = this.bound(partner.x + side * this.spriteWidth * 1.15);
+          if (this.distance() <= this.spriteWidth * 1.2) {
+            this.finishWalk(actor);
+            break;
+          }
         }
         const distance = actor.targetX - actor.x;
         const amount = Math.min(Math.abs(distance), actor.speed * dt);
         actor.x = this.bound(actor.x + Math.sign(distance) * amount);
         actor.walkDistance += amount;
         if (actor.walkPurpose !== "join" && this.encounter(actor)) break;
+        if (actor.state !== "walking") break;
         if (Math.abs(actor.x - actor.targetX) < .1) this.finishWalk(actor);
         break;
       }
       case "solo":
-        if (actor.stateTime >= actor.soloDuration) this.idle(actor);
+        if (actor.stateTime >= actor.soloDuration) {
+          actor.tiredness += behaviour.fatigue.solo;
+          this.idle(actor);
+        }
         break;
       case "noticing":
         actor.decisionIn -= dt;
         if (actor.decisionIn <= 0) {
           if (actor.noticingSleep && partner.state === "asleep") {
-            const target = chooseSleepSide(partner.x, actor.x, this.spriteWidth, this.width);
+            const target = this.seat(partner, actor);
             this.walk(actor, target.visitorX, "join");
           } else this.roam(actor);
         }
@@ -293,9 +344,8 @@ export class ChibiWorld {
         actor.decisionIn -= dt;
         if (actor.decisionIn > 0) break;
         const together = this.restingTogether() && partner.state === "asleep";
-        if (this.random() < sleepChance(actor.tiredness, together)) this.enter(actor, "sleepy");
-        else if (!together && actor.tiredness < 12 && actor.stateTime > 12) this.stand(actor);
-        else actor.decisionIn = this.between([4, 7]);
+        if (actor.sleepCooldown <= 0 && this.random() < sleepChance(actor.tiredness, together)) this.enter(actor, "sleepy");
+        else this.stand(actor);
         break;
       }
       case "sleepy":
@@ -331,6 +381,9 @@ export class ChibiWorld {
   }
 
   private stand(actor: Companion) {
+    // A short sit takes the edge off even when the sleep roll says "get up".
+    // This prevents an immediate sit/stand loop at the same 15-point threshold.
+    actor.tiredness = Math.max(0, actor.tiredness - behaviour.shortRestRecovery);
     this.idle(actor);
     actor.cooldown = 10;
     actor.encounterCooldown = 18;
@@ -360,7 +413,7 @@ export class ChibiWorld {
         if (event.time >= event.duration) {
           this.event = null;
           Object.values(this.actors).forEach((actor) => {
-            actor.tiredness += 1;
+            actor.tiredness += behaviour.fatigue.couple;
             actor.cooldown = this.between(behaviour.coupleCooldown);
             this.idle(actor);
           });
@@ -371,29 +424,28 @@ export class ChibiWorld {
   }
 
   resize(width: number, spriteWidth: number) {
-    const oldSpan = Math.max(1, this.width - 40 - this.spriteWidth);
-    const span = Math.max(1, width - 40 - spriteWidth);
-    const remap = (x: number) => 20 + (x - 20) / oldSpan * span;
+    const sharedSeat = this.restingTogether();
+    const oldMin = this.minX;
+    const oldSpan = Math.max(1, this.maxX - oldMin);
     this.width = width;
     this.spriteWidth = spriteWidth;
+    const span = Math.max(1, this.maxX - this.minX);
+    const remap = (x: number) => this.minX + (x - oldMin) / oldSpan * span;
     Object.values(this.actors).forEach((actor) => {
       actor.x = this.bound(remap(actor.x));
       actor.targetX = this.bound(remap(actor.targetX));
     });
     const { william, marcus } = this.actors;
     if (this.event) {
-      const target = chooseSleepSide(marcus.x, william.x, spriteWidth, width);
+      const target = this.seat(marcus, william);
       this.event.from = { william: remap(this.event.from.william), marcus: remap(this.event.from.marcus) };
       this.event.to = { william: target.visitorX, marcus: marcus.x };
-    } else if (Object.values(this.actors).every(isSeated)) {
-      // Only preserve a shared seat if the pre-resize distance was shared too.
-      if (Math.abs(william.x - marcus.x) / span * oldSpan < spriteWidth * .85) {
-        william.x = chooseSleepSide(marcus.x, william.x, spriteWidth, width).visitorX;
-      }
+    } else if (sharedSeat) {
+      william.x = this.seat(marcus, william).visitorX;
     }
     Object.values(this.actors).forEach((actor) => {
       if (actor.state === "walking" && actor.walkPurpose === "join") {
-        actor.targetX = chooseSleepSide(this.partner(actor).x, actor.x, spriteWidth, width).visitorX;
+        actor.targetX = this.seat(this.partner(actor), actor).visitorX;
       }
     });
   }

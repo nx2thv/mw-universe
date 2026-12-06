@@ -1,0 +1,105 @@
+<svg width="160" height="326" viewBox="0 0 160 326" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="william">
+<g id="william-body">
+<g id="william-neck">
+<path id="william-neck-shape" d="M58.6 107H71.4L73 116.5H57L58.6 107Z" fill="#FFE2CE"/>
+</g>
+<ellipse id="ground-shadow-william" cx="65.5" cy="175.5" rx="32.5" ry="5" fill="#EEE4DB"/>
+<g id="william-leg-left">
+<g id="william-leg-left-shape">
+<path d="M54 135H65.8V170H49L54 135Z" fill="#F5EFE2"/>
+<mask id="stroke0_18_49" fill="white">
+<path d="M54 135H65.8V170H49L54 135Z"/>
+</mask>
+<path d="M54 135H65.8V170H49L54 135Z" stroke-width="1.3" stroke="#C9BFAE" mask="url(#stroke0_18_49)"/>
+</g>
+</g>
+<g id="william-leg-right">
+<g id="william-leg-right-shape">
+<path d="M66.2 135H78.2L83.2 170H66.2V135Z" fill="#F5EFE2"/>
+<mask id="stroke1_18_49" fill="white">
+<path d="M66.2 135H78.2L83.2 170H66.2V135Z"/>
+</mask>
+<path d="M66.2 135H78.2L83.2 170H66.2V135Z" stroke-width="1.3" stroke="#C9BFAE" mask="url(#stroke1_18_49)"/>
+</g>
+</g>
+<g id="william-shoe-left">
+<path id="william-shoe-left-shape" d="M52 169H64V175.5H42C44.6667 172.5 48 170.333 52 169Z" fill="#242327"/>
+</g>
+<g id="william-shoe-right">
+<path id="william-shoe-right-shape" d="M67 169H79C83.6667 170.333 87.6667 172.5 91 175.5H67V169Z" fill="#242327"/>
+</g>
+<g id="william-arm-left">
+<path id="william-arm-left-shape" d="M50.4468 119.324C48.4215 123.311 47.7253 127.974 48.3582 133.311L49.3076 141.317C49.9573 143.988 51.2885 144.33 53.3011 142.343L53.3581 133.343L55.4404 120.356L50.4468 119.324Z" fill="#FFE2CE"/>
+</g>
+<g id="william-arm-right">
+<path id="william-arm-right-shape" d="M77 119.52L81.8039 118.5C84.366 125.983 84.6863 133.806 82.7647 141.969C81.4837 144.01 80.2026 144.01 78.9216 141.969L77.9608 132.786L77 119.52Z" fill="#FFE2CE"/>
+</g>
+<g id="william-torso">
+<g id="william-exposed-shoulders">
+<path id="william-exposed-shoulders-shape" d="M57.7143 110.5H70.8286C75.6857 111.625 79.4095 114.438 82 118.938L81.0286 127.375L77.1429 128.5L75.6857 123.438H53.8286L52.8571 128.5L48 127.375L48.9714 118.938C50.9143 114.812 53.8286 112 57.7143 110.5Z" fill="#FFE2CE"/>
+</g>
+<path id="william-torso-shape" d="M59 112.5H71L72.5 117.5C72.5 120.833 74.1667 123.5 77.5 125.5L76 135.5H54L52.5 125.5C55.8333 123.5 57.5 120.833 57.5 117.5L59 112.5Z" fill="#242327"/>
+</g>
+<g id="william-shirt-fold">
+<path id="william-shirt-fold-shape" d="M53 134.5H79.5L80.3 138.5H52.2L53 134.5Z" fill="#F5EFE2" stroke-width="0.65" stroke-linecap="round" stroke="#C9BFAE"/>
+</g>
+</g>
+<g id="william-head-rig">
+<g id="william-hair-back">
+<g id="william-mullet-left">
+<path id="william-mullet-left-shape" d="M32.2 52C23.1334 65.8667 21.5334 78.4 27.4 89.6L23.4 95.2L38.6 92L36.2 104.8L49.8 96.8L46.6 56L32.2 52Z" fill="#C89444"/>
+</g>
+<g id="william-mullet-right">
+<path id="william-mullet-right-shape" d="M93.8 50.4C105.533 63.2 108.467 74.9334 102.6 85.6L109 93.6L93 91.2L94.6 104L81.8 96.8L83.4 57.6L93.8 50.4Z" fill="#E8BD67"/>
+</g>
+<ellipse id="william-hair-back-volume" cx="65.4" cy="60.8" rx="42" ry="42.4" fill="#E8BD67"/>
+</g>
+<ellipse id="william-ear-left" cx="27.8" cy="68.4" rx="7.6" ry="10.8" fill="#FFE2CE"/>
+<ellipse id="william-ear-right" cx="102.2" cy="68.4" rx="7.6" ry="10.8" fill="#FFE2CE"/>
+<ellipse id="william-head" cx="65" cy="68.4" rx="33.6" ry="39.6" fill="#FFE2CE"/>
+<ellipse id="william-blush-left" cx="42.6" cy="81.6" rx="7.2" ry="3.2" fill="#ECA39C"/>
+<ellipse id="william-blush-right" cx="85.5539" cy="82.0494" rx="7.2" ry="3.2" fill="#ECA39C"/>
+<g id="william-hair-front">
+<g id="william-hair-cap">
+<path id="william-hair-cap-shape" d="M28.2 52.8C21.8 40 23.1333 30.1333 32.2 23.2L27.4 18.4L41.8 19.2C48.7333 10.6667 56.2 9.06667 64.2 14.4C74.3334 8.53334 82.3333 9.86667 88.2 18.4C99.9333 18.9333 106.067 25.6 106.6 38.4L99.4 56L92.2 38.4C82.6 35.7333 74.0667 32 66.6 27.2C53.8 36.8 43.4 40.8 35.4 39.2L28.2 52.8Z" fill="#E8BD67"/>
+</g>
+<g id="william-front-lock-left">
+<path id="william-front-lock-left-shape" d="M62.6 21.6C59.9333 37.0666 51.1333 49.0666 36.2 57.6C39.9333 48 41 40.2666 39.4 34.4L62.6 21.6Z" fill="#FFE4A4"/>
+</g>
+<g id="william-front-lock-right">
+<path id="william-front-lock-right-shape" d="M65.8 23.2C71.1333 29.6 80.4667 33.0666 93.8 33.6L92.2 54.4C85.8 46.4 78.8667 41.3333 71.4 39.2L65.8 23.2Z" fill="#FFE4A4"/>
+</g>
+<g id="william-side-lock-left">
+<path id="william-side-lock-left-shape" d="M33 35.2C35.6667 48.5333 34.6 61.6 29.8 74.4C25.5333 68.5333 24.4667 61.6 26.6 53.6L33 35.2Z" fill="#E8BD67"/>
+</g>
+<g id="william-side-lock-right">
+<path id="william-side-lock-right-shape" d="M97 35.2C95.4 50.1333 96.7333 63.4666 101 75.2C105.267 66.6666 106.067 58.6666 103.4 51.2L97 35.2Z" fill="#E8BD67"/>
+</g>
+<g id="william-cowlick">
+<path id="william-cowlick-shape" d="M57 18.4C51.6667 9.86664 46.6 6.39997 41.8 7.99997C48.7333 6.9333 55.6667 9.06664 62.6 14.4C65.2667 7.46664 70.0667 5.59997 77 8.79997L68.2 18.4H57Z" fill="#E8BD67"/>
+</g>
+</g>
+<g id="william-brows">
+<path id="william-brows-shape" d="M45 60.0001C48.2 58.4001 51.4 58.1334 54.6 59.2001M74.6 59.2001C77.8 58.1334 81 58.4001 84.2 60.0001" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#C89444"/>
+</g>
+<circle id="william-beauty-mark" cx="90.643" cy="72.8757" r="1.08" fill="#42332E"/>
+<g id="william-earring-left">
+<path id="william-earring-left-shape" d="M27.4 73.6V80.8M30.6 76V80.8M101.8 73.6V80.8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#B59259"/>
+</g>
+<g id="william-face-normal">
+<g id="william-eyes-open">
+<ellipse id="william-eye-left" cx="50.2" cy="69.2" rx="2.8" ry="3.6" fill="#8BACCD"/>
+<ellipse id="william-eye-right" cx="79.8" cy="69.2" rx="2.8" ry="3.6" fill="#8BACCD"/>
+<ellipse id="william-pupil-left" cx="50.2" cy="69.2" rx="1.2" ry="2" fill="#42332E"/>
+<ellipse id="william-pupil-right" cx="79.8" cy="69.2" rx="1.2" ry="2" fill="#42332E"/>
+<circle id="william-eye-glint-left" cx="49.8" cy="67.2" r="0.8" fill="white"/>
+<circle id="william-eye-glint-right" cx="79.4" cy="67.2" r="0.8" fill="white"/>
+</g>
+<g id="william-mouth-normal">
+<path id="william-mouth-normal-shape" d="M58.6 82.4C62.8666 87.2 67.1333 87.2 71.4 82.4" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

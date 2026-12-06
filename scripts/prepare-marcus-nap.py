@@ -33,9 +33,28 @@ for pose, filename, who, offset in [
     art = group(transform=f'translate({offset})')
     art.append(deepcopy(node(source, who)))
     outer.append(art)
-    for child in source:
+    # The standing export nests its defs in a crop group, not under the SVG root.
+    for child in source.iter():
         if child.tag.endswith('}defs'):
             art.append(deepcopy(child))
+    if pose == 'standing':
+        body = node(art, 'marcus-body')
+        for side in ['left', 'right']:
+            arm = node(body, 'marcus-arm-'+side)
+            rig = group(**{'data-standing-arm': side})
+            body.insert(list(body).index(arm), rig)
+            body.remove(arm)
+            rig.append(arm)
+            if side == 'right':
+                ink = node(body, 'marcus-sleeve-ink')
+                body.remove(ink)
+                rig.append(ink)
+        # Reuse the kiss eyes independently of its puckered mouth.
+        soft = deepcopy(node(art, 'marcus-face-kiss'))
+        soft.remove(node(soft, 'marcus-mouth-kiss'))
+        soft.set('data-soft-eyes', 'true')
+        namespace(soft, 'soft-')
+        node(art, 'marcus-head-rig').append(soft)
     if pose == 'sitting':
         # Keep the tattoo attached when the arm reaches behind William.
         body = node(art, 'marcus-body-seated')

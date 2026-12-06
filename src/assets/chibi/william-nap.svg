@@ -31,15 +31,41 @@
           <g id="nap-standing-william-shoe-right">
             <path id="nap-standing-william-shoe-right-shape" d="M277 223.5H289C293.667 224.833 297.667 227 301 230H277V223.5Z" fill="#242327" />
           </g>
-          <g id="nap-standing-william-arm-left">
+          <g id="nap-standing-william-arm-left" data-standing-arm="left">
             <path id="nap-standing-william-arm-left-shape" d="M260.447 173.824C258.422 177.811 257.725 182.474 258.358 187.811L259.308 195.817C259.957 198.488 261.289 198.83 263.301 196.843L263.358 187.843L265.44 174.856L260.447 173.824Z" fill="#FFE2CE" />
           </g>
-          <g id="nap-standing-william-arm-right">
-            <path id="nap-standing-william-arm-right-shape" d="M287 175L292 174C294.667 181.333 295 189 293 197C291.667 199 290.333 199 289 197L288 188L287 175Z" fill="#FFE2CE" />
+          <g id="nap-standing-william-arm-right" data-standing-arm="right">
+            <path id="nap-standing-william-arm-right-shape" d="M 287 174.02 L 291.8039 173 C 294.366 180.483 294.6863 188.306 292.7647 196.469 C 291.4837 198.51 290.2026 198.51 288.9216 196.469 L 287.9608 187.286 L 287 174.02 Z" fill="#FFE2CE" />
+          </g>
+          <g data-poke-arm="left">
+            <g id="nap-standing-left-william-poke-arm" fill="#FFE2CE">
+              <path id="nap-standing-left-william-poke-upper-arm" d="M267.7143 165C263.8286 166.5 260.9143 169.312 258.9714 173.438C257.8 177.2 256.1 183.1 255.2 186.5C254.5 189.1 255.8 191 258.4 191C260.1 191 261.2 189.5 261.7 187.5C262.4 184.2 263.2 180.8 264.3 177.8C265.2 175.4 267.1 174.1 267.7143 173V165Z" />
+              <g data-poke-forearm="true">
+                <path id="nap-standing-left-william-poke-forearm-hand" d="M259.4 185.3L250.1 181.2C248.7 180.6 247.5 180.3 246.1 180.3H243.5C242.4 180.3 241.7 180.9 241.7 181.9C241.7 182.9 242.4 183.5 243.5 183.5H246.4L245.7 184.4C245.1 185.1 245.4 186 246.3 186.3L248.1 186.8C249 187.1 249.8 187.1 250.7 186.9L256.6 190.7C258.1 191.6 260 191 260.7 189.4C261.4 187.8 260.8 186.1 259.4 185.3Z" />
+                <path d="M247.1 183.6L248.6 184.2" fill="none" stroke="#E5BDA6" stroke-width=".65" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+          <g data-poke-arm="right" transform="translate(548.5428999999999 0) scale(-1 1)">
+            <g id="nap-standing-right-william-poke-arm" fill="#FFE2CE">
+              <path id="nap-standing-right-william-poke-upper-arm" d="M267.7143 165C263.8286 166.5 260.9143 169.312 258.9714 173.438C257.8 177.2 256.1 183.1 255.2 186.5C254.5 189.1 255.8 191 258.4 191C260.1 191 261.2 189.5 261.7 187.5C262.4 184.2 263.2 180.8 264.3 177.8C265.2 175.4 267.1 174.1 267.7143 173V165Z" />
+              <g data-poke-forearm="true">
+                <path id="nap-standing-right-william-poke-forearm-hand" d="M259.4 185.3L250.1 181.2C248.7 180.6 247.5 180.3 246.1 180.3H243.5C242.4 180.3 241.7 180.9 241.7 181.9C241.7 182.9 242.4 183.5 243.5 183.5H246.4L245.7 184.4C245.1 185.1 245.4 186 246.3 186.3L248.1 186.8C249 187.1 249.8 187.1 250.7 186.9L256.6 190.7C258.1 191.6 260 191 260.7 189.4C261.4 187.8 260.8 186.1 259.4 185.3Z" />
+                <path d="M247.1 183.6L248.6 184.2" fill="none" stroke="#E5BDA6" stroke-width=".65" stroke-linecap="round" />
+              </g>
+            </g>
           </g>
           <g id="nap-standing-william-torso">
             <g id="nap-standing-william-exposed-shoulders">
-              <path id="nap-standing-william-exposed-shoulders-shape" d="M268 167H281.5C286.5 168 290.333 170.5 293 174.5L292 182L288 183L286.5 178.5H264L263 183L258 182L259 174.5C261 170.833 264 168.333 268 167Z" fill="#FFE2CE" />
+              <g data-standing-shoulder="left" clip-path="url(#nap-standing-william-shoulder-clip-left)">
+                <path id="nap-standing-left-william-exposed-shoulders-shape" d="M 267.7143 165 H 280.8286 C 285.6857 166.125 289.4095 168.938 292 173.438 L 291.0286 181.875 L 287.1429 183 L 285.6857 177.938 H 263.8286 L 262.8571 183 L 258 181.875 L 258.9714 173.438 C 260.9143 169.312 263.8286 166.5 267.7143 165 Z" fill="#FFE2CE" />
+              </g>
+              <g data-standing-shoulder="center" clip-path="url(#nap-standing-william-shoulder-clip-center)">
+                <path id="nap-standing-center-william-exposed-shoulders-shape" d="M 267.7143 165 H 280.8286 C 285.6857 166.125 289.4095 168.938 292 173.438 L 291.0286 181.875 L 287.1429 183 L 285.6857 177.938 H 263.8286 L 262.8571 183 L 258 181.875 L 258.9714 173.438 C 260.9143 169.312 263.8286 166.5 267.7143 165 Z" fill="#FFE2CE" />
+              </g>
+              <g data-standing-shoulder="right" clip-path="url(#nap-standing-william-shoulder-clip-right)">
+                <path id="nap-standing-right-william-exposed-shoulders-shape" d="M 267.7143 165 H 280.8286 C 285.6857 166.125 289.4095 168.938 292 173.438 L 291.0286 181.875 L 287.1429 183 L 285.6857 177.938 H 263.8286 L 262.8571 183 L 258 181.875 L 258.9714 173.438 C 260.9143 169.312 263.8286 166.5 267.7143 165 Z" fill="#FFE2CE" />
+              </g>
             </g>
             <path id="nap-standing-william-torso-shape" d="M269 167H281L282.5 172C282.5 175.333 284.167 178 287.5 180L286 190H264L262.5 180C265.833 178 267.5 175.333 267.5 172L269 167Z" fill="#242327" />
           </g>
@@ -115,8 +141,29 @@
               <path id="nap-standing-william-mouth-kiss-shape" d="M224.026 158.738C219.121 155.842 216.765 155.765 216.958 158.507C216.611 160.476 218.407 161.809 222.346 162.503C217.635 162.349 215.704 163.701 216.554 166.559C217.636 168.104 219.605 168.451 222.463 167.601" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A15F5D" />
             </g>
           </g>
+          <g id="nap-standing-soft-william-face-kiss" transform="matrix(0.98480316 -0.17364662 0.17365680 0.98483534 27.40801658 18.91936277)" data-soft-eyes="true">
+            <g id="nap-standing-soft-william-eyes-closed">
+              <g id="nap-standing-soft-william-closed-eye-left">
+                <path id="nap-standing-soft-william-closed-eye-left-shape" d="M202.01 139.624C206.644 136.38 210.583 137.074 213.828 141.708" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
+              </g>
+              <g id="nap-standing-soft-william-closed-eye-right">
+                <path id="nap-standing-soft-william-closed-eye-right-shape" d="M238.448 146.049C243.082 142.805 247.021 143.499 250.266 148.133" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
+              </g>
+            </g>
+          </g>
         </g>
       </g>
+      <defs>
+        <clipPath id="nap-standing-william-shoulder-clip-left" clipPathUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="267.7143" height="240" />
+        </clipPath>
+        <clipPath id="nap-standing-william-shoulder-clip-center" clipPathUnits="userSpaceOnUse">
+          <rect x="267.7143" y="0" width="13.114300000000014" height="240" />
+        </clipPath>
+        <clipPath id="nap-standing-william-shoulder-clip-right" clipPathUnits="userSpaceOnUse">
+          <rect x="280.8286" y="0" width="94.1714" height="240" />
+        </clipPath>
+      </defs>
     </g>
   </g>
   <g data-pose="sitting">
@@ -136,7 +183,7 @@
             <path id="nap-sitting-Vector_5" d="M94 114H106L108 127H92L94 114Z" fill="#FFE2CE" />
           </g>
           <g id="nap-sitting-william-bare-shoulders">
-            <path id="nap-sitting-Vector_6" d="M94 122H106C112.667 122 116.667 124.333 118 129L117 137H111L109 130H91L89 137H83L82 129C83.3333 125 87.3333 122.667 94 122Z" fill="#FFE2CE" />
+            <path id="nap-sitting-Vector_6" d="M 91.991851 120.125 H 105.48085 C 110.47672 121.17969 114.30691 123.81687 116.97143 128.03562 L 115.97227 135.94531 L 111.97555 137 L 110.47672 132.25437 H 87.995131 L 86.995874 137 L 82 135.94531 L 82.999154 128.03562 C 84.997566 124.1675 87.995131 121.53125 91.991851 120.125 Z" fill="#FFE2CE" />
           </g>
           <g id="nap-sitting-william-halter-top">
             <path id="nap-sitting-Vector_7" d="M95 121H105L107 128L112 133L110 149H90L88 133L93 128L95 121Z" fill="#242327" />
@@ -148,7 +195,7 @@
             <path id="nap-sitting-Vector_9" d="M82 133L88 135L86 151L89 156C89.6667 158.667 88.6667 160.333 86 161C83.3333 161.667 81.6667 160.667 81 158L79 153L82 133Z" fill="#FFE2CE" />
           </g>
           <g id="nap-sitting-william-arm-left">
-            <path id="nap-sitting-Vector_10" d="M118 133L112 135L114 151L111 156C110.333 158.667 111.333 160.333 114 161C116.667 161.667 118.333 160.667 119 158L121 153L118 133Z" fill="#FFE2CE" />
+            <path data-seated-arm-base="M118 133L112 135L114 151L111 156C110.333 158.667 111.333 160.333 114 161C116.667 161.667 118.333 160.667 119 158L121 153L118 133Z" id="nap-sitting-Vector_10" d="M 117.6993 132 L 111.93462 134.0408 L 113.85618 150.3672 L 110.97384 155.4692 C 110.333 158.19061 111.29378 159.89059 113.85618 160.5712 C 116.41858 161.25181 118.01924 160.23141 118.66008 157.51 L 120.58164 152.408 L 117.6993 132 Z" fill="#FFE2CE" />
           </g>
           <g id="nap-sitting-william-trouser-leg-back">
             <path id="nap-sitting-Vector_11" d="M88 149L100 150L98 176H76L80 158C80.6667 153.333 83.3333 150.333 88 149Z" fill="#E7DDCE" stroke-width="0.8" stroke-linejoin="round" stroke="#C6BAA7" />
@@ -305,7 +352,7 @@
             <path id="nap-sleeping-Vector_5" d="M94 113H106L108 126H92L94 113Z" fill="#FFE2CE" />
           </g>
           <g id="nap-sleeping-william-bare-shoulders">
-            <path id="nap-sleeping-Vector_6" d="M94 121H106C112.667 121 116.667 123.333 118 128L117 136H111L109 129H91L89 136H83L82 128C83.3333 124 87.3333 121.667 94 121Z" fill="#FFE2CE" />
+            <path id="nap-sleeping-Vector_6" d="M 91.991851 119.125 H 105.48085 C 110.47672 120.17969 114.30691 122.81687 116.97143 127.03562 L 115.97227 134.94531 L 111.97555 136 L 110.47672 131.25437 H 87.995131 L 86.995874 136 L 82 134.94531 L 82.999154 127.03562 C 84.997566 123.1675 87.995131 120.53125 91.991851 119.125 Z" fill="#FFE2CE" />
           </g>
           <g id="nap-sleeping-william-halter-top">
             <path id="nap-sleeping-Vector_7" d="M95 120H105L107 127L112 132L110 148H90L88 132L93 127L95 120Z" fill="#242327" />
@@ -317,7 +364,7 @@
             <path id="nap-sleeping-Vector_9" d="M82 132L88 134L86 150L89 155C89.6667 157.667 88.6667 159.333 86 160C83.3333 160.667 81.6667 159.667 81 157L79 152L82 132Z" fill="#FFE2CE" />
           </g>
           <g id="nap-sleeping-william-arm-left">
-            <path id="nap-sleeping-Vector_10" d="M118 132L112 134L114 150L111 155C110.333 157.667 111.333 159.333 114 160C116.667 160.667 118.333 159.667 119 157L121 152L118 132Z" fill="#FFE2CE" />
+            <path data-seated-arm-base="M118 132L112 134L114 150L111 155C110.333 157.667 111.333 159.333 114 160C116.667 160.667 118.333 159.667 119 157L121 152L118 132Z" id="nap-sleeping-Vector_10" d="M 117.6993 131 L 111.93462 133.0408 L 113.85618 149.3672 L 110.97384 154.4692 C 110.333 157.19061 111.29378 158.89059 113.85618 159.5712 C 116.41858 160.25181 118.01924 159.23141 118.66008 156.51 L 120.58164 151.408 L 117.6993 131 Z" fill="#FFE2CE" />
           </g>
           <g id="nap-sleeping-william-trouser-leg-back">
             <path id="nap-sleeping-Vector_11" d="M88 148L100 149L98 175H76L80 157C80.6667 152.333 83.3333 149.333 88 148Z" fill="#E7DDCE" stroke-width="0.8" stroke-linejoin="round" stroke="#C6BAA7" />

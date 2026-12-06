@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="232 160 40 40" fill="none">
+  <!-- One bent pose, in the standing artwork's coordinates. Only this arm
+       is mirrored for the other side. The elbow overlaps both segments. -->
+  <g id="william-poke-arm" fill="#FFE2CE">
+    <path id="william-poke-upper-arm" d="M267.7143 165C263.8286 166.5 260.9143 169.312 258.9714 173.438C257.8 177.2 256.1 183.1 255.2 186.5C254.5 189.1 255.8 191 258.4 191C260.1 191 261.2 189.5 261.7 187.5C262.4 184.2 263.2 180.8 264.3 177.8C265.2 175.4 267.1 174.1 267.7143 173V165Z"/>
+    <g data-poke-forearm="true">
+      <path id="william-poke-forearm-hand" d="M259.4 185.3L250.1 181.2C248.7 180.6 247.5 180.3 246.1 180.3H243.5C242.4 180.3 241.7 180.9 241.7 181.9C241.7 182.9 242.4 183.5 243.5 183.5H246.4L245.7 184.4C245.1 185.1 245.4 186 246.3 186.3L248.1 186.8C249 187.1 249.8 187.1 250.7 186.9L256.6 190.7C258.1 191.6 260 191 260.7 189.4C261.4 187.8 260.8 186.1 259.4 185.3Z"/>
+      <path d="M247.1 183.6L248.6 184.2" fill="none" stroke="#E5BDA6" stroke-width=".65" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

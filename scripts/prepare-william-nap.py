@@ -1,4 +1,5 @@
 import xml.etree.ElementTree as E
+import re
 from copy import deepcopy
 from math import radians,cos,sin
 from pathlib import Path
@@ -10,6 +11,47 @@ for pose,file,who,offset in [('standing','src/assets/chibi/desktop-standing.svg'
  source=E.parse(file).getroot();outer=group(**{'data-pose':pose});art=group(transform='translate('+offset+')');art.append(deepcopy(node(source,who)));outer.append(art)
  for d in source:
   if d.tag.endswith('}defs'):art.append(deepcopy(d))
+ if pose=='standing':
+  for side in ['left','right']:
+   node(art,'william-arm-'+side).set('data-standing-arm',side)
+  # Clip copies of the actual corrected contour instead of redrawing an old
+  # shoulder. The active side can disappear when the bent poke arm replaces it.
+  shoulders=node(art,'william-exposed-shoulders')
+  shoulder_art=[deepcopy(child)for child in shoulders]
+  coordinates=re.findall(r'[-+]?(?:\d*\.\d+|\d+\.?\d*)',shoulder_art[0].get('d'))
+  shoulder_left,shoulder_right=float(coordinates[0]),float(coordinates[2])
+  clips=E.SubElement(art,'{'+ns+'}defs')
+  for child in list(shoulders):shoulders.remove(child)
+  for side,x,width in [
+   ('left',0,shoulder_left),
+   ('center',shoulder_left,shoulder_right-shoulder_left),
+   ('right',shoulder_right,375-shoulder_right),
+  ]:
+   clip_id='william-shoulder-clip-'+side
+   clip=E.SubElement(clips,'{'+ns+'}clipPath',{'id':clip_id,'clipPathUnits':'userSpaceOnUse'})
+   E.SubElement(clip,'{'+ns+'}rect',{'x':str(x),'y':'0','width':str(width),'height':'240'})
+   piece=E.SubElement(shoulders,'{'+ns+'}g',{'data-standing-shoulder':side,'clip-path':'url(#'+clip_id+')'})
+   for child in shoulder_art:
+    drawing=deepcopy(child)
+    for n in drawing.iter():
+     if 'id' in n.attrib:n.set('id',side+'-'+n.attrib['id'])
+    piece.append(drawing)
+  body=node(art,'william-body')
+  poke_source=E.parse('src/assets/chibi/william-poke-arm.svg').getroot()[0]
+  for side in ['left','right']:
+   pose_arm=group(**{'data-poke-arm':side})
+   if side=='right':pose_arm.set('transform',f'translate({shoulder_left+shoulder_right} 0) scale(-1 1)')
+   drawing=deepcopy(poke_source)
+   for n in drawing.iter():
+    if 'id' in n.attrib:n.set('id',side+'-'+n.attrib['id'])
+   pose_arm.append(drawing)
+   body.insert(list(body).index(node(body,'william-torso')),pose_arm)
+  soft=deepcopy(node(art,'william-face-kiss'))
+  soft.remove(node(soft,'william-mouth-kiss'))
+  soft.set('data-soft-eyes','true')
+  for n in soft.iter():
+   if 'id' in n.attrib:n.set('id','soft-'+n.attrib['id'])
+  node(art,'william-head-rig').append(soft)
  if pose!='standing':
   ex=node(art,'william-expressions');ex[0].set('data-face','awake'if pose=='sitting'else'asleep')
   state='sleepy'if pose=='sitting'else'waking';f=E.parse('public/chibi/william-face-'+state+'.svg').getroot()

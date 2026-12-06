@@ -308,7 +308,7 @@
   transition: transform var(--nap-blink-time, 160ms) ease-in-out;
 }
 
-.william-nap-demo #nap-standing-william-face-kiss {
+.william-nap-demo:not(.nap-sprite) #nap-standing-william-face-kiss {
   display: none;
 }
 
@@ -435,7 +435,8 @@
 }
 
 .nap-companions [data-pose="standing"] [id$="-face-kiss"] {
-  display: none;
+  opacity: 0;
+  transition: opacity 180ms ease-in-out;
 }
 
 .nap-companions .nap-sprite [data-pose="sitting"] [id$="-head-rig"] {
@@ -456,4 +457,128 @@
 .nap-companions .nap-sprite[data-looking="partner"] [data-nap-eyes] {
   transform: translate(var(--nap-look-x), 1.5px) scaleY(var(--nap-lid, 1));
   transition: transform 500ms ease-in-out;
+}
+
+/* Autonomous standing actions share the original Figma head/arm pivots. */
+.nap-companions .nap-sprite [data-pose="standing"] [id$="-head-rig"] {
+  transform-box: view-box;
+  transform: rotate(var(--chibi-head-angle, 0deg));
+  transition: transform 700ms ease-in-out;
+}
+
+.nap-companions [data-character="william"] [data-pose="standing"] [id$="-head-rig"] {
+  transform-origin: 275px 162.9px;
+}
+
+.nap-companions [data-character="marcus"] [data-pose="standing"] [id$="-head-rig"] {
+  transform-origin: 135px 153px;
+}
+
+.nap-companions .nap-sprite [data-nap-eyes] {
+  transform: translateX(var(--nap-look-x, 0px)) scaleY(var(--nap-lid, 1));
+}
+
+.nap-companions [data-pose="standing"] [id$="-face-normal"] {
+  transition: opacity 180ms ease-in-out;
+}
+
+.nap-companions [data-kiss-face] [data-pose="standing"] [id$="-face-normal"],
+.nap-companions [data-soft-eyes] [data-pose="standing"] [id$="-face-normal"] [data-nap-eyes] {
+  opacity: 0;
+}
+
+.nap-companions [data-kiss-face] [data-pose="standing"] [id$="-face-kiss"]:not([data-soft-eyes]),
+.nap-companions .nap-sprite[data-soft-eyes] [data-pose="standing"] [data-soft-eyes] {
+  opacity: 1;
+}
+
+.nap-companions [data-standing-arm] {
+  transform-box: view-box;
+  transform: rotate(0deg);
+  transition: transform 250ms ease-in-out;
+}
+
+.nap-companions [data-character="william"] [data-standing-arm="left"] {
+  transform-origin: 262px 175px;
+}
+
+.nap-companions [data-character="william"] [data-standing-arm="right"] {
+  transform-origin: 290px 175px;
+}
+
+.nap-companions [data-character="marcus"] [data-standing-arm="left"] {
+  transform-origin: 105px 169px;
+}
+
+.nap-companions [data-character="marcus"] [data-standing-arm="right"] {
+  transform-origin: 165px 169px;
+}
+
+.nap-companions [data-action="groom"] [data-standing-arm="left"] {
+  animation: chibi-adjust-waist 3600ms ease-in-out both;
+}
+
+.nap-companions [data-action="stretch"] [data-standing-arm="left"] {
+  --stretch-angle: 22deg;
+  animation: chibi-shoulder-roll 3600ms ease-in-out both;
+}
+
+.nap-companions [data-action="stretch"] [data-standing-arm="right"] {
+  --stretch-angle: -22deg;
+  animation: chibi-shoulder-roll 3600ms 150ms ease-in-out both;
+}
+
+.nap-companions [data-poke-arm] {
+  display: none;
+}
+
+.nap-companions [data-poke][data-partner-side="left"] :is([data-standing-arm="left"], [data-standing-shoulder="left"]),
+.nap-companions [data-poke][data-partner-side="right"] :is([data-standing-arm="right"], [data-standing-shoulder="right"]) {
+  visibility: hidden;
+}
+
+.nap-companions [data-poke][data-partner-side="left"] [data-poke-arm="left"],
+.nap-companions [data-poke][data-partner-side="right"] [data-poke-arm="right"] {
+  display: inline;
+}
+
+/* The upper arm stays attached to the shoulder. Only the overlapping
+   forearm/hand nudges forward for each tap; its parent mirrors the other side. */
+.nap-companions [data-poke-forearm] {
+  transform-box: view-box;
+  transform-origin: 258px 188px;
+  transform: scaleX(.86);
+  transition: transform 200ms ease-in-out;
+}
+
+.nap-companions [data-poke="out"] [data-poke-forearm] {
+  transform: scaleX(1.08);
+}
+
+.chibi-couple-heart {
+  position: absolute;
+  top: -5%;
+  left: 35%;
+  color: #e8a6a8;
+  font-size: 18px;
+  opacity: 0;
+}
+
+.nap-companions[data-heart] .chibi-couple-heart {
+  animation: chibi-heart-pop 2200ms ease-out both;
+}
+
+.nap-companions[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+@keyframes chibi-adjust-waist {
+  0%, 100% { transform: rotate(0deg); }
+  25%, 65% { transform: translateY(-1px) rotate(-27deg); }
+  45%, 80% { transform: translateY(1px) rotate(-20deg); }
+}
+
+@keyframes chibi-shoulder-roll {
+  0%, 100% { transform: rotate(0deg); }
+  35%, 65% { transform: translateY(-2px) rotate(var(--stretch-angle)); }
 }
