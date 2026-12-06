@@ -22,7 +22,29 @@ for pose,file,who,offset in [('standing','src/assets/chibi/desktop-standing.svg'
      v=v.replace('url(#'+old+')','url(#'+new+')')
      if v=='#'+old:v='#'+new
     n.set(k,v)
-  if pose=='sitting':transform='translate(48 12)'
+  if pose=='sitting':
+   transform='translate(48 12)'
+   # Normalize the closed face back into the seated head's coordinate space.
+   # One head then tilts continuously instead of switching between baked poses.
+   sleeping=E.parse('public/chibi/william-sleeping.svg').getroot()
+   closed=deepcopy(node(sleeping,'william-expressions')[0]);closed.set('data-face','asleep')
+   face=node(sleeping,'william-head');cx=float(face.attrib['cx']);cy=float(face.attrib['cy'])
+   a=radians(-8);c=cos(a);s=sin(a)
+   tx=cx-(c*52-s*68.4);ty=cy-(s*52+c*68.4)
+   closed.set('transform',f'matrix({c} {-s} {s} {c} {48-c*tx-s*ty} {12+s*tx-c*ty})')
+   for n in closed.iter():
+    if'id'in n.attrib:n.set('id','closed-'+n.attrib['id'])
+   ex.append(closed)
+   waking=E.parse('public/chibi/william-face-waking.svg').getroot()
+   wake=group(transform='translate(48 12)',**{'data-face':'waking'})
+   wake_ids={n.attrib['id']:'waking-'+n.attrib['id']for n in waking.iter()if'id'in n.attrib}
+   for n in waking.iter():
+    for k,v in list(n.attrib.items()):
+     if k=='id':n.set(k,wake_ids[v]);continue
+     for old,new in wake_ids.items():v=v.replace('url(#'+old+')','url(#'+new+')')
+     n.set(k,v)
+   for ch in waking:wake.append(deepcopy(ch))
+   ex.append(wake)
   else:
    face=node(art,'william-head');cx=float(face.attrib['cx']);cy=float(face.attrib['cy']);a=radians(-8);c=cos(a);s=sin(a)
    tx=cx-(c*52-s*68.4);ty=cy-(s*52+c*68.4)
@@ -30,6 +52,10 @@ for pose,file,who,offset in [('standing','src/assets/chibi/desktop-standing.svg'
   overlay=group(transform=transform,**{'data-face':state})
   for ch in f:overlay.append(deepcopy(ch))
   ex.append(overlay)
+ # Eye-only transforms leave brows and mouth still during slow blinks.
+ for n in outer.iter():
+  if n.attrib.get('id')in['william-eyes-open','sleepy-eyes','waking-eyes']:
+   n.set('data-nap-eyes','true')
  # Every inline pose gets unique IDs, including mask and clip references.
  ids={n.attrib['id']:'nap-'+pose+'-'+n.attrib['id']for n in outer.iter()if'id'in n.attrib}
  for n in outer.iter():

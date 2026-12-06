@@ -280,19 +280,32 @@
   height: auto;
 }
 
-.william-nap-demo [data-pose],
-.william-nap-demo [data-face] {
+.william-nap-demo [data-pose] {
   display: none;
 }
 
+.william-nap-demo [data-face] {
+  opacity: 0;
+  transition: opacity 180ms ease-in-out;
+}
+
 .william-nap-demo:is([data-stage="standing"], [data-stage="walking"], [data-stage="arrived"], [data-stage="standing-away"]) [data-pose="standing"],
-.william-nap-demo:is([data-stage="sitting"], [data-stage="sleepy"], [data-stage="awake"]) [data-pose="sitting"],
-.william-nap-demo:is([data-stage="asleep"], [data-stage="waking"]) [data-pose="sleeping"],
+.william-nap-demo:is([data-stage="sitting"], [data-stage="sleepy"], [data-stage="dozing"], [data-stage="asleep"], [data-stage="waking"], [data-stage="awake"]) [data-pose="sitting"] {
+  display: inline;
+}
+
 .william-nap-demo:is([data-stage="sitting"], [data-stage="awake"]) [data-face="awake"],
-.william-nap-demo[data-stage="sleepy"] [data-face="sleepy"],
+.william-nap-demo:is([data-stage="sleepy"], [data-stage="dozing"]) [data-face="sleepy"],
 .william-nap-demo[data-stage="asleep"] [data-face="asleep"],
 .william-nap-demo[data-stage="waking"] [data-face="waking"] {
-  display: inline;
+  opacity: 1;
+}
+
+.william-nap-demo [data-nap-eyes] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(var(--nap-lid, 1));
+  transition: transform var(--nap-blink-time, 160ms) ease-in-out;
 }
 
 .william-nap-demo #nap-standing-william-face-kiss {
@@ -303,11 +316,15 @@
   animation: william-shuffle 500ms ease-in-out infinite;
 }
 
-.william-nap-demo[data-stage="sleepy"] #nap-sitting-william-head-rig {
+.william-nap-demo #nap-sitting-william-head-rig {
   transform-box: view-box;
   transform-origin: 100px 120px;
-  transform: rotate(-4deg);
-  transition: transform 2800ms ease-in-out;
+  transform: rotate(0deg);
+  transition: transform 2400ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.william-nap-demo:is([data-stage="dozing"], [data-stage="asleep"], [data-stage="waking"]) #nap-sitting-william-head-rig {
+  transform: rotate(var(--nap-sleep-lean, -8deg));
 }
 
 .william-nap-demo[data-stage="asleep"] .william-nap-demo__sprite {
@@ -325,13 +342,32 @@
   position: absolute;
   top: 0;
   right: 10%;
-  font: 500 12px Georgia, serif;
+  font: 500 16px/1 "Caveat", cursive;
+  font-optical-sizing: auto;
   color: #dfc6a1;
   opacity: 0;
+  --z-delay: 0ms;
+  --z-drift: 10px;
+}
+
+.william-nap-demo__z:nth-of-type(2) {
+  top: -6px;
+  right: calc(10% - 7px);
+  font-size: 19px;
+  --z-delay: 450ms;
+  --z-drift: 15px;
+}
+
+.william-nap-demo__z:nth-of-type(3) {
+  top: -12px;
+  right: calc(10% - 14px);
+  font-size: 22px;
+  --z-delay: 900ms;
+  --z-drift: 20px;
 }
 
 .william-nap-demo[data-stage="asleep"] .william-nap-demo__z {
-  animation: william-sleep-z 8000ms ease-out infinite;
+  animation: william-sleep-z 8000ms var(--z-delay) ease-out infinite;
 }
 
 @keyframes william-shuffle {
@@ -345,7 +381,79 @@
 }
 
 @keyframes william-sleep-z {
-  0%, 65% { opacity: 0; transform: translateY(0); }
-  73% { opacity: .8; }
-  95%, 100% { opacity: 0; transform: translateY(-10px); }
+  0%, 35% { opacity: 0; transform: translate(0, 0) scale(.75); }
+  43% { opacity: .85; }
+  65% { opacity: .65; }
+  80%, 100% { opacity: 0; transform: translate(var(--z-drift), -24px) scale(1.05); }
+}
+
+/* Each companion owns his position and head angle. Side changes never mirror
+   the scars, beauty mark, tattoo, or the rest of the artwork. */
+.desktop-chibi[data-nap-demo] > .desktop-chibi__art {
+  visibility: hidden;
+}
+
+.nap-companions .nap-sprite[data-stage] {
+  left: 0;
+  right: auto;
+  transform: translateX(var(--nap-x, 0px));
+}
+
+.nap-companions .nap-sprite[data-character="marcus"] {
+  --nap-sleep-lean: 7deg;
+}
+
+/* William sits in front, so the reaching hand disappears behind his back. */
+.nap-companions .nap-sprite[data-character="william"] {
+  z-index: 2;
+}
+
+.nap-companions .william-nap-demo__sprite svg {
+  overflow: visible;
+}
+
+.nap-companions [data-embrace-arm] {
+  transform-box: view-box;
+  transition: transform 2400ms cubic-bezier(.4, 0, .2, 1);
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.nap-companions [data-embrace-arm="left"] {
+  transform-origin: 133px 140px;
+}
+
+.nap-companions [data-embrace-arm="right"] {
+  transform-origin: 71px 140px;
+}
+
+.nap-companions [data-cuddling][data-partner-side="right"] [data-embrace-arm="left"] {
+  transform: translate(2px, -1px) rotate(-63deg);
+}
+
+.nap-companions [data-cuddling][data-partner-side="left"] [data-embrace-arm="right"] {
+  transform: translate(-2px, -2px) rotate(63deg);
+}
+
+.nap-companions [data-pose="standing"] [id$="-face-kiss"] {
+  display: none;
+}
+
+.nap-companions .nap-sprite [data-pose="sitting"] [id$="-head-rig"] {
+  transform-box: view-box;
+  transform-origin: 100px 120px;
+  transform: rotate(0deg);
+  transition: transform 2400ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.nap-companions .nap-sprite:is([data-stage="dozing"], [data-stage="asleep"], [data-stage="waking"], [data-cuddling]) [data-pose="sitting"] [id$="-head-rig"] {
+  transform: rotate(var(--nap-sleep-lean, -8deg));
+}
+
+.nap-companions .nap-sprite[data-blink] [data-nap-eyes] {
+  transform: scaleY(.08);
+}
+
+.nap-companions .nap-sprite[data-looking="partner"] [data-nap-eyes] {
+  transform: translate(var(--nap-look-x), 1.5px) scaleY(var(--nap-lid, 1));
+  transition: transform 500ms ease-in-out;
 }
