@@ -55,6 +55,12 @@ for pose, filename, who, offset in [
         soft.set('data-soft-eyes', 'true')
         namespace(soft, 'soft-')
         node(art, 'marcus-head-rig').append(soft)
+        head = node(art, 'marcus-head-rig')
+        face = node(head, 'marcus-face-kiss')
+        direction = group(**{'data-kiss-direction': 'true'})
+        head.insert(list(head).index(face), direction)
+        head.remove(face)
+        direction.append(face)
     if pose == 'sitting':
         # Keep the tattoo attached when the arm reaches behind William.
         body = node(art, 'marcus-body-seated')

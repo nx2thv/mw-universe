@@ -32,6 +32,9 @@ export function createCompanionRenderer(root: HTMLDivElement, world: ChibiWorld)
       const partner = world.partner(actor);
       const side = partner.x > actor.x ? 1 : -1;
       const action = actor.state === "solo" ? actor.soloAction : "";
+      const wakeGlance = actor.state === "awake" && !actor.waitForPartner
+        && together && partner.state === "asleep"
+        && actor.stateTime >= .4 && actor.stateTime < 1.7;
       let look = 0;
       let angle = 0;
       let lid = actor.blinkFor > 0 ? .04 : 1;
@@ -42,6 +45,7 @@ export function createCompanionRenderer(root: HTMLDivElement, world: ChibiWorld)
         angle = look * (actor.name === "william" ? 1.2 : .6);
       }
       if (actor.state === "noticing") look = side * 2;
+      if (wakeGlance) { look = side * 2.8; angle = side * 11; }
       if (actor.state === "sleepy") {
         const step = [...slowBlinks].reverse().find(([time]) => actor.stateTime >= time)!;
         lid = step[1];
@@ -62,10 +66,12 @@ export function createCompanionRenderer(root: HTMLDivElement, world: ChibiWorld)
       const standing = ["idle", "solo", "couple", "noticing"].includes(actor.state);
       data(element, "stage", standing ? (event && event.time < 1.2 ? "walking" : "standing") : actor.state);
       data(element, "state", actor.state);
+      data(element, "waiting", actor.waitForPartner ? "partner" : "");
+      data(element, "wakeGlance", wakeGlance ? "true" : "");
       data(element, "action", action);
       data(element, "partnerSide", side > 0 ? "right" : "left");
       data(element, "cuddling", together && sleeping ? "true" : "");
-      data(element, "looking", actor.state === "noticing" ? "partner" : "");
+      data(element, "looking", actor.state === "noticing" || wakeGlance ? "partner" : "");
       data(element, "softEyes", active && event?.kind === "lean" ? "true" : "");
       data(element, "kissFace", active && event?.kind === "kiss" ? "true" : "");
       data(element, "poke", poking && actor.name === "william" ? (pokeExtended ? "out" : "ready") : "");

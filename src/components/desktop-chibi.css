@@ -1,10 +1,21 @@
 .desktop-chibi {
-  display: none;
+  --chibi-size: clamp(110px, 32vw, 140px);
+  --chibi-bottom: max(calc(var(--chibi-viewport-bottom, 0px) + .25rem), env(safe-area-inset-bottom, 0px));
+  display: block;
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  user-select: none;
+}
+
+.desktop-chibi[data-viewport-obscured] {
+  visibility: hidden;
 }
 
 @media (min-width: 901px) {
   .desktop-chibi {
     --chibi-size: clamp(130px, 11vw, 164px);
+    --chibi-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
     display: block;
     position: fixed;
     right: max(1.25rem, env(safe-area-inset-right, 0px));
@@ -260,7 +271,7 @@
 .william-nap-demo {
   position: fixed;
   right: calc(max(1.25rem, env(safe-area-inset-right, 0px)) - var(--chibi-size) * 7 / 235);
-  bottom: calc(max(1.5rem, env(safe-area-inset-bottom, 0px)) + var(--chibi-size) * 4 / 235);
+  bottom: calc(var(--chibi-bottom, max(1.5rem, env(safe-area-inset-bottom, 0px))) + var(--chibi-size) * 4 / 235);
   width: calc(var(--chibi-size) * 104 / 235);
   --nap-destination: min(0px, calc(-100vw + max(1.25rem, env(safe-area-inset-right, 0px)) + 1.25rem + var(--chibi-size) * 97 / 235));
   transform: translateX(0);
@@ -282,6 +293,17 @@
 
 .william-nap-demo [data-pose] {
   display: none;
+}
+
+/* The new seated and couple exports retain their own exact body/layer fixes.
+   Sleep/wake expressions still share the same continuously animated head. */
+.nap-companions [data-seated-body="couple"],
+.nap-companions [data-cuddling] [data-seated-body="solo"] {
+  display: none;
+}
+
+.nap-companions [data-cuddling] [data-seated-body="couple"] {
+  display: inline;
 }
 
 .william-nap-demo [data-face] {
@@ -450,6 +472,11 @@
   transform: rotate(var(--nap-sleep-lean, -8deg));
 }
 
+.nap-companions .nap-sprite[data-wake-glance] [data-pose="sitting"] [id$="-head-rig"] {
+  transform: rotate(var(--chibi-head-angle));
+  transition-duration: 450ms;
+}
+
 .nap-companions .nap-sprite[data-blink] [data-nap-eyes] {
   transform: scaleY(.08);
 }
@@ -490,6 +517,23 @@
 .nap-companions [data-kiss-face] [data-pose="standing"] [id$="-face-kiss"]:not([data-soft-eyes]),
 .nap-companions .nap-sprite[data-soft-eyes] [data-pose="standing"] [data-soft-eyes] {
   opacity: 1;
+}
+
+/* Figma's kiss faces point toward the original partner positions. Reflect
+   their features in head coordinates when the couple stands the other way. */
+.nap-companions [data-character="william"] [data-kiss-direction] {
+  transform-box: view-box;
+  transform-origin: 275px 0;
+}
+
+.nap-companions [data-character="marcus"] [data-kiss-direction] {
+  transform-box: view-box;
+  transform-origin: 135px 0;
+}
+
+.nap-companions [data-character="william"][data-partner-side="right"] [data-kiss-direction],
+.nap-companions [data-character="marcus"][data-partner-side="left"] [data-kiss-direction] {
+  transform: scaleX(-1);
 }
 
 .nap-companions [data-standing-arm] {
@@ -581,4 +625,56 @@
 @keyframes chibi-shoulder-roll {
   0%, 100% { transform: rotate(0deg); }
   35%, 65% { transform: translateY(-2px) rotate(var(--stretch-angle)); }
+}
+
+/* Local query-string preview only: larger companions and replay controls. */
+.desktop-chibi:has(.nap-companions[data-preview]) {
+  --chibi-size: min(420px, calc(70vw - 30px));
+}
+
+.desktop-chibi.chibi-preview-stage {
+  display: block;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.25rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.chibi-wake-preview {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 1000;
+  left: 1.25rem;
+  bottom: 1.5rem;
+  width: min(340px, 42vw);
+  padding: 1rem;
+  border: 1px solid #75665b;
+  border-radius: 12px;
+  background: #211e20;
+  color: #f2e5d5;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+.chibi-wake-preview p { margin: .5rem 0 .8rem; }
+.chibi-wake-preview label { display: flex; align-items: center; gap: .75rem; }
+.chibi-wake-preview select { min-width: 0; max-width: 100%; }
+.chibi-wake-preview__choices { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .8rem; }
+.chibi-wake-preview :is(button, select) {
+  padding: .45rem .65rem;
+  border: 1px solid #8e7f71;
+  border-radius: 6px;
+  background: #363035;
+  color: inherit;
+  cursor: pointer;
+}
+.chibi-wake-preview button[aria-pressed="true"] { background: #655043; border-color: #e3bd93; }
+.chibi-wake-preview a { color: #f3cba1; text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .chibi-wake-preview {
+    top: 1.25rem;
+    bottom: auto;
+    width: calc(100vw - 2.5rem);
+  }
 }

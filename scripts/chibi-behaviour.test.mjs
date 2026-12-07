@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { registerHooks } from "node:module";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 // Node's native TypeScript loader needs the extension Vite normally supplies.
 const hook = registerHooks({
@@ -12,6 +13,7 @@ const hook = registerHooks({
 });
 const { ChibiWorld, sleepChance } = await import("../src/components/chibiBehaviour.ts");
 const { createCompanionRenderer } = await import("../src/components/chibiView.ts");
+const { setupWakePreview } = await import("../src/components/chibiWakePreview.ts");
 hook.deregister();
 
 function randomSeed(seed) {
@@ -31,6 +33,96 @@ function fixture(random = () => 0) {
 function sleeping(actor, duration = 45) {
   Object.assign(actor, { state: "asleep", stateTime: 0, tiredness: 18, sleepFatigue: 18, sleepDuration: duration });
 }
+
+for (const first of ["william", "marcus"]) {
+  test(`${first} usually waits for his sleeping partner, then returns to life`, () => {
+    const world = new ChibiWorld(1440, 64, () => .5);
+    setupWakePreview(world, first);
+    const actor = world.actors[first];
+    const partner = world.actors[first === "william" ? "marcus" : "william"];
+    world.step(8);
+    assert.equal(actor.state, "awake");
+    assert.equal(actor.waitForPartner, true);
+    assert.equal(partner.state, "asleep");
+    const x = actor.x;
+    world.step(8);
+    assert.equal(actor.state, "awake");
+    assert.equal(actor.x, x);
+    assert.equal(actor.tiredness, 0);
+    assert.equal(partner.state, "asleep");
+    world.step(1.5);
+    assert.equal(partner.state, "waking");
+    assert.equal(actor.state, "awake");
+    assert.equal(actor.waitForPartner, false);
+    world.step(3);
+    assert.equal(actor.state, "walking");
+  });
+
+  test(`${first} can leave after a short sit without waking his partner`, () => {
+    // A high roll takes the less likely branch in the real behaviour.
+    const world = new ChibiWorld(1440, 64, () => .99);
+    setupWakePreview(world, first);
+    const actor = world.actors[first];
+    const partner = world.actors[first === "william" ? "marcus" : "william"];
+    while (actor.state !== "awake") world.step(.1);
+    assert.equal(actor.waitForPartner, false);
+    world.step(1.9);
+    assert.equal(actor.state, "awake");
+    world.step(1.2);
+    assert.equal(actor.state, "walking");
+    assert.equal(partner.state, "asleep");
+    assert.equal(partner.sleepDuration, 17);
+  });
+}
+
+test("waking alone never waits for a distant sleeping partner", () => {
+  const world = fixture();
+  sleeping(world.actors.william, 1);
+  sleeping(world.actors.marcus, 60);
+  world.step(3);
+  assert.equal(world.actors.william.state, "awake");
+  assert.equal(world.actors.william.waitForPartner, false);
+  world.step(2);
+  assert.notEqual(world.actors.william.state, "awake");
+  assert.equal(world.actors.marcus.state, "asleep");
+});
+
+test("either husband glances toward the sleeper before leaving, on either side", () => {
+  const element = () => {
+    const values = new Map();
+    return { dataset: {}, style: { getPropertyValue: (key) => values.get(key), setProperty: (key, value) => values.set(key, value) } };
+  };
+  for (const first of ["william", "marcus"]) for (const swap of [false, true]) {
+    const world = new ChibiWorld(1440, 64, () => .99);
+    setupWakePreview(world, first);
+    if (swap) [world.actors.william.x, world.actors.marcus.x] = [world.actors.marcus.x, world.actors.william.x];
+    const elements = { william: element(), marcus: element() };
+    const root = { ...element(), querySelector: (selector) => elements[selector.includes("william") ? "william" : "marcus"] };
+    const render = createCompanionRenderer(root, world);
+    const actor = world.actors[first];
+    while (actor.state !== "awake") world.step(.1);
+    world.step(.7);
+    render();
+    assert.equal(elements[first].dataset.wakeGlance, "true");
+    assert.equal(elements[first].dataset.looking, "partner");
+    const side = world.partner(actor).x > actor.x ? 1 : -1;
+    assert.equal(parseFloat(elements[first].style.getPropertyValue("--nap-look-x")), side * 2.8);
+    assert.equal(parseFloat(elements[first].style.getPropertyValue("--chibi-head-angle")), side * 11);
+    actor.waitForPartner = true;
+    render();
+    assert.equal(elements[first].dataset.wakeGlance, undefined);
+    actor.waitForPartner = false;
+    world.step(1.1);
+    render();
+    assert.equal(elements[first].dataset.wakeGlance, undefined);
+    assert.equal(actor.state, "awake");
+    world.step(1.3);
+    render();
+    assert.equal(actor.state, "walking");
+    assert.equal(elements[first].dataset.looking, undefined);
+    assert.equal(world.partner(actor).state, "asleep");
+  }
+});
 
 test("both inline artworks resolve their own references without duplicate IDs", () => {
   const allIds = new Set();
@@ -62,6 +154,40 @@ test("the corrected shoulder contour and arm survive rig generation without blur
   assert.ok(!nap.includes("feGaussianBlur"));
 });
 
+test("seated and shared-nap bodies preserve the new Figma paths and arm layering", () => {
+  execFileSync("python3", ["-c", `
+import xml.etree.ElementTree as E
+from pathlib import Path
+
+def node(root, name):
+    return next(n for n in root.iter() if n.get('id') == name)
+
+rig = E.parse('src/assets/chibi/william-nap.svg').getroot()
+for filename, prefix, kind in [
+    ('william-sitting2.svg', 'nap-sitting-', 'solo'),
+    ('william-sleeping2.svg', 'nap-sitting-cuddle-', 'couple'),
+]:
+    source = E.parse(Path('public/chibi') / filename).getroot()
+    original = node(source, 'william-body-seated')
+    imported = node(rig, prefix + 'william-body-seated')
+    assert imported.get('data-seated-body') == kind
+    children = [n.get('id') for n in imported]
+    assert children == [prefix + n.get('id') for n in original]
+    halter = children.index(prefix + 'william-halter-top')
+    for side in ['left', 'right']:
+        assert children.index(prefix + 'william-arm-' + side) < halter
+    for expected in original.iter():
+        if expected is original: continue
+        actual = node(imported, prefix + expected.get('id'))
+        for key, value in expected.attrib.items():
+            if key == 'id': continue
+            if key == 'clip-path': value = value.replace('url(#', 'url(#' + prefix)
+            assert actual.get(key) == value, (filename, expected.get('id'), key)
+    if kind == 'couple':
+        assert imported.get('transform') == 'translate(-1 0)'
+`], { cwd: new URL("..", import.meta.url) });
+});
+
 test("head bonk uses opposite tilts and soft eyes; hearts belong only to kisses", () => {
   const element = () => {
     const values = new Map();
@@ -86,6 +212,15 @@ test("head bonk uses opposite tilts and soft eyes; hearts belong only to kisses"
   assert.equal(root.dataset.heart, "true");
   assert.equal(elements.william.dataset.kissFace, "true");
   assert.equal(elements.william.dataset.softEyes, undefined);
+  for (const marcusOnLeft of [true, false]) {
+    world.actors.marcus.x = marcusOnLeft ? 800 : 850;
+    world.actors.william.x = marcusOnLeft ? 850 : 800;
+    render();
+    const direction = marcusOnLeft ? 1 : -1;
+    for (const actor of Object.values(elements)) {
+      assert.equal(actor.style.getPropertyValue("--chibi-head-angle"), `${direction * 10}deg`);
+    }
+  }
   world.event.kind = "poke";
   render();
   assert.equal(root.dataset.heart, undefined);
@@ -99,6 +234,33 @@ test("solo sleep rolls start only at 15 fatigue, with a sleeping-partner bonus",
   assert.ok(sleepChance(17) < sleepChance(22));
   assert.ok(sleepChance(11, true) > sleepChance(11));
   assert.ok(sleepChance(35) < 1);
+});
+
+test("phone-sized worlds keep a shared nap and wake-up intact through rotation", () => {
+  for (const width of [320, 375, 430, 768, 900]) {
+    const spriteWidth = Math.min(140, Math.max(110, width * .32)) * 104 / 235;
+    const world = new ChibiWorld(width, spriteWidth, randomSeed(width));
+    setupWakePreview(world, "william");
+    world.step(6);
+    assert.equal(world.actors.william.state, "awake");
+    assert.equal(world.actors.marcus.state, "asleep");
+    for (const nextWidth of [844, 320, width]) {
+      world.resize(nextWidth, Math.min(140, Math.max(110, nextWidth * .32)) * 104 / 235);
+      assert.ok(world.restingTogether());
+      for (const actor of Object.values(world.actors)) {
+        assert.ok(actor.x >= nextWidth / 2);
+        assert.ok(actor.x + world.spriteWidth <= nextWidth - 20 + .001);
+      }
+      assert.equal(world.actors.marcus.state, "asleep");
+    }
+    for (let second = 0; second < 600; second++) {
+      world.step(1);
+      for (const actor of Object.values(world.actors)) {
+        assert.ok(Number.isFinite(actor.x));
+        assert.ok(actor.x >= world.minX && actor.x <= world.maxX);
+      }
+    }
+  }
 });
 
 test("couple events require proximity and lock both actors until finished", () => {

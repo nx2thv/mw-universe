@@ -43,7 +43,7 @@ const copy = {
       beforeExit: "Khám phá toàn bộ kho lưu trữ sẽ",
       afterExit: " và mở các phần còn lại của MW Universe.",
       extra: "",
-      confirm: "Khám phá kho lưu trữ",
+      confirm: "Khám phá MW Universe",
     },
   },
 };

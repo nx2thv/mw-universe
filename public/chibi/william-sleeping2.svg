@@ -1,0 +1,95 @@
+<svg width="201" height="200" viewBox="0 0 201 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="william-sleeping">
+<g id="william-body-seated">
+<ellipse id="william-ground-shadow" cx="101" cy="190" rx="30" ry="4" fill="#EAE0D6"/>
+<g id="william-pointed-shoe-back">
+<path id="Vector" d="M80 171C78 171 77 172.333 77 175V188C77 190 78 191 80 191H96C98 191 99 190 99 188V175C99 172.333 98 171 96 171H80Z" fill="#242327"/>
+<path id="Vector_2" d="M81 175H95M81 186H95" stroke-linecap="round" stroke="#444044"/>
+</g>
+<g id="william-pointed-shoe-front">
+<path id="Vector_3" d="M106 171C104 171 103 172.333 103 175V188C103 190 104 191 106 191H122C124 191 125 190 125 188V175C125 172.333 124 171 122 171H106Z" fill="#242327"/>
+<path id="Vector_4" d="M107 175H121M107 186H121" stroke-linecap="round" stroke="#444044"/>
+</g>
+<g id="william-neck">
+<path id="Vector_5" d="M95 114H107L109 127H93L95 114Z" fill="#FFE2CE"/>
+</g>
+<g id="william-bare-shoulders">
+<path id="Vector_6" d="M94.6082 122.67L106.282 122.233C112.767 121.989 116.73 123.763 118.171 127.554L117.445 134.173L111.609 134.391L109.447 128.705L91.9366 129.362L90.207 135.194L84.3702 135.413L83.1506 128.867C84.3242 125.528 88.1434 123.462 94.6082 122.67Z" fill="#FFE2CE"/>
+</g>
+<g id="william-arm-left">
+<path id="Vector_7" d="M117.353 132L112.059 133.986L113.824 149.872L111.176 154.837C110.588 157.485 111.471 159.139 113.824 159.801C116.176 160.463 117.647 159.47 118.235 156.823L120 151.858L117.353 132Z" fill="#FFE2CE"/>
+</g>
+<g id="william-arm-right">
+<path id="Vector_8" d="M84 133L90 135L88 151L91 156C91.6667 158.667 90.6667 160.333 88 161C85.3333 161.667 83.6667 160.667 83 158L81 153L84 133Z" fill="#FFE2CE"/>
+</g>
+<g id="william-halter-top">
+<path id="Vector_9" d="M96 121H106L108 128L113 133L111 149H91L89 133L94 128L96 121Z" fill="#242327"/>
+</g>
+<g id="william-waistband">
+<path id="Vector_10" d="M91 146H111L115 151L90 152L91 146Z" fill="#F5EFE2" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#C6BAA7"/>
+</g>
+<g id="william-trouser-leg-back">
+<path id="Vector_11" d="M89 149L101 150L99 176H77L81 158C81.6667 153.333 84.3333 150.333 89 149Z" fill="#E7DDCE" stroke-width="0.8" stroke-linejoin="round" stroke="#C6BAA7"/>
+</g>
+<g id="william-trouser-leg-front">
+<path id="Vector_12" d="M102 150L112 149C116.667 150.333 119.667 153.333 121 158L125 176H103L102 150Z" fill="#F5EFE2" stroke-width="0.8" stroke-linejoin="round" stroke="#C6BAA7"/>
+</g>
+<g id="william-trouser-folds">
+<path id="Vector_13" d="M86 158L96 159M107 159L116 158" stroke-width="0.8" stroke-linecap="round" stroke="#C6BAA7"/>
+</g>
+</g>
+<g id="william-head-rig">
+<g id="william-hair-back">
+<g id="william-mullet-left">
+<path id="william-mullet-left-shape" d="M65.2501 67.8218C58.2016 82.8154 58.3614 95.4494 65.7297 105.724L62.548 111.826L77.1548 106.542L76.5595 119.551L88.9138 109.736L80.0667 69.7788L65.2501 67.8218Z" fill="#C89444"/>
+</g>
+<g id="william-mullet-right">
+<path id="william-mullet-right-shape" d="M126.028 57.6643C139.429 68.7068 143.966 79.9177 139.641 91.297L147.092 98.3285L130.914 98.1786L134.28 110.631L120.602 105.283L116.731 66.2417L126.028 57.6643Z" fill="#E8BD67"/>
+</g>
+<ellipse id="william-hair-back-volume" cx="99.3518" cy="71.9156" rx="42" ry="42.4" transform="rotate(-8 99.3518 71.9156)" fill="#E8BD67"/>
+</g>
+<ellipse id="william-ear-left" cx="63.1755" cy="84.6746" rx="7.6" ry="10.8" transform="rotate(-8 63.1755 84.6746)" fill="#FFE2CE"/>
+<ellipse id="william-ear-right" cx="136.851" cy="74.3201" rx="7.6" ry="10.8" transform="rotate(-8 136.851 74.3201)" fill="#FFE2CE"/>
+<ellipse id="william-head" cx="100.013" cy="79.4973" rx="33.6" ry="39.6" transform="rotate(-8 100.013 79.4973)" fill="#FFE2CE"/>
+<ellipse id="william-blush-left" cx="79.6684" cy="95.6863" rx="7.2" ry="3.2" transform="rotate(-8 79.6684 95.6863)" fill="#ECA39C"/>
+<ellipse id="william-blush-right" cx="122.267" cy="90.1533" rx="7.2" ry="3.2" transform="rotate(-8 122.267 90.1533)" fill="#ECA39C"/>
+<g id="william-hair-front">
+<g id="william-hair-cap">
+<path id="william-hair-cap-shape" d="M61.4004 69.1707C53.2812 57.386 53.2284 47.4298 61.2419 39.3021L55.8206 35.2169L70.1918 34.005C75.8701 24.5898 83.0414 21.9662 91.7058 26.1342C100.924 18.9144 109.032 19.1213 116.029 26.7551C127.722 25.6503 134.724 31.3985 137.033 43.9997L132.353 62.4305L122.773 46.0038C112.896 44.6991 103.926 42.1898 95.8638 38.4756C84.5245 49.7636 74.7824 55.1721 66.6376 54.701L61.4004 69.1707Z" fill="#E8BD67"/>
+</g>
+<g id="william-front-lock-left">
+<path id="william-front-lock-left-shape" d="M91.1234 33.4868C90.6353 49.1741 83.591 62.282 69.9906 72.8106C72.3515 62.7845 72.3315 54.978 69.9306 49.3911L91.1234 33.4868Z" fill="#FFE4A4"/>
+</g>
+<g id="william-front-lock-right">
+<path id="william-front-lock-right-shape" d="M94.515 34.6259C100.687 40.2213 110.412 42.3553 123.69 41.0278L125 61.8481C117.549 54.8166 109.978 50.7642 102.287 49.6908L94.515 34.6259Z" fill="#FFE4A4"/>
+</g>
+<g id="william-side-lock-left">
+<path id="william-side-lock-left-shape" d="M63.7043 51.074C68.2007 63.9064 68.9629 76.9944 65.991 90.3378C60.9494 85.1221 58.9282 78.4047 59.9274 70.1856L63.7043 51.074Z" fill="#E8BD67"/>
+</g>
+<g id="william-side-lock-right">
+<path id="william-side-lock-right-shape" d="M127.081 42.1669C127.575 57.1776 130.751 70.1956 136.609 81.2209C139.647 72.1768 139.326 64.1434 135.646 57.1205L127.081 42.1669Z" fill="#E8BD67"/>
+</g>
+<g id="william-cowlick">
+<path id="william-cowlick-shape" d="M85.1325 31.0973C78.6635 23.3893 73.1637 20.6615 68.6331 22.914C75.3505 20.8927 82.5132 22.0404 90.1214 26.3569C91.7971 19.1199 96.2906 16.6034 103.602 18.8073L96.2235 29.5386L85.1325 31.0973Z" fill="#E8BD67"/>
+</g>
+</g>
+<circle id="william-beauty-mark" cx="81.6308" cy="90.9673" r="1.08" fill="#42332E"/>
+<g id="william-earring-left">
+<path id="william-earring-left-shape" d="M63.5031 89.8796L64.5051 97.0096M67.0059 91.8109L67.674 96.5642M137.179 79.5252L138.181 86.6551" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#B59259"/>
+</g>
+<g id="william-expressions">
+<g id="asleep">
+<g id="william-brows-asleep">
+<path id="william-brows-shape" d="M79.0389 73.9625C81.9851 71.9328 85.1168 71.2233 88.4341 71.8343M108.24 69.0508C111.26 67.5492 114.466 67.3679 117.857 68.507" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#C89444"/>
+</g>
+<g id="william-face-sleeping">
+<g id="Group">
+<path id="Vector_14" d="M81.5077 82.906C84.3711 84.1193 87.0118 83.7482 89.4298 81.7926M110.82 78.7865C113.683 79.9998 116.324 79.6287 118.742 77.6731" stroke-width="1.8" stroke-linecap="round" stroke="#42332E"/>
+<path id="Vector_15" d="M97.4312 95.6136C100.971 97.8089 104.14 97.3636 106.938 94.2775" stroke-width="1.8" stroke-linecap="round" stroke="#42332E"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

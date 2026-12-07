@@ -6,8 +6,17 @@ from pathlib import Path
 ns='http://www.w3.org/2000/svg';E.register_namespace('',ns);E.register_namespace('xlink','http://www.w3.org/1999/xlink')
 def node(r,id):return next(n for n in r.iter()if n.attrib.get('id')==id)
 def group(**attrs):return E.Element('{'+ns+'}g',attrs)
+def prefix_ids(root,prefix):
+ ids={n.get('id'):prefix+n.get('id')for n in root.iter()if n.get('id')}
+ for n in root.iter():
+  for key,value in list(n.attrib.items()):
+   if key=='id':n.set(key,ids[value]);continue
+   for old,new in ids.items():
+    value=value.replace('url(#'+old+')','url(#'+new+')')
+    if value=='#'+old:value='#'+new
+   n.set(key,value)
 root=E.Element('{'+ns+'}svg',{'width':'104','height':'190','viewBox':'0 0 104 190','fill':'none','xmlns':ns})
-for pose,file,who,offset in [('standing','src/assets/chibi/desktop-standing.svg','william','-223 -46'),('sitting','public/chibi/william-sitting.svg','william-sitting_2','-48 -4'),('sleeping','public/chibi/william-sleeping.svg','william-sleeping_2','-48 -4')]:
+for pose,file,who,offset in [('standing','src/assets/chibi/desktop-standing.svg','william','-223 -46'),('sitting','public/chibi/william-sitting2.svg','william-sitting_2','-48 -4')]:
  source=E.parse(file).getroot();outer=group(**{'data-pose':pose});art=group(transform='translate('+offset+')');art.append(deepcopy(node(source,who)));outer.append(art)
  for d in source:
   if d.tag.endswith('}defs'):art.append(deepcopy(d))
@@ -52,7 +61,28 @@ for pose,file,who,offset in [('standing','src/assets/chibi/desktop-standing.svg'
   for n in soft.iter():
    if 'id' in n.attrib:n.set('id','soft-'+n.attrib['id'])
   node(art,'william-head-rig').append(soft)
+  # Reflect only the expression when partners swap sides; keep hair, earrings,
+  # beauty mark and the original inverse face transform in their own places.
+  head=node(art,'william-head-rig');face=node(head,'william-face-kiss')
+  direction=group(**{'data-kiss-direction':'true'})
+  head.insert(list(head).index(face),direction);head.remove(face);direction.append(face)
  if pose!='standing':
+  # Ordinary sitting/solo sleep uses the corrected seated export unchanged.
+  # Couple sleep gets its own corrected body, preserving the rotated shoulder
+  # and the arm-before-halter layer order from Figma. Both share one head rig.
+  body=node(art,'william-body-seated');body.set('data-seated-body','solo')
+  sleeping=E.parse('public/chibi/william-sleeping2.svg').getroot()
+  cuddle=deepcopy(node(sleeping,'william-body-seated'))
+  prefix_ids(cuddle,'cuddle-')
+  cuddle.set('data-seated-body','couple')
+  # This export is cropped one unit farther right. Align by the ground shadow,
+  # so entering/leaving the cuddle doesn't shift William's feet or centre.
+  solo_shadow=node(source,'william-ground-shadow')
+  couple_shadow=node(sleeping,'william-ground-shadow')
+  dx=float(solo_shadow.get('cx'))-float(couple_shadow.get('cx'))
+  dy=float(solo_shadow.get('cy'))-float(couple_shadow.get('cy'))
+  cuddle.set('transform',f'translate({dx:g} {dy:g})')
+  node(art,who).insert(1,cuddle)
   ex=node(art,'william-expressions');ex[0].set('data-face','awake'if pose=='sitting'else'asleep')
   state='sleepy'if pose=='sitting'else'waking';f=E.parse('public/chibi/william-face-'+state+'.svg').getroot()
   # Expression exports reuse generic Vector IDs from the body export.
@@ -68,7 +98,6 @@ for pose,file,who,offset in [('standing','src/assets/chibi/desktop-standing.svg'
    transform='translate(48 12)'
    # Normalize the closed face back into the seated head's coordinate space.
    # One head then tilts continuously instead of switching between baked poses.
-   sleeping=E.parse('public/chibi/william-sleeping.svg').getroot()
    closed=deepcopy(node(sleeping,'william-expressions')[0]);closed.set('data-face','asleep')
    face=node(sleeping,'william-head');cx=float(face.attrib['cx']);cy=float(face.attrib['cy'])
    a=radians(-8);c=cos(a);s=sin(a)

@@ -1,8 +1,8 @@
 """Apply William's corrected Figma shoulder and arm without replacing his rig.
 
 Standing variants receive the exact exported paths, translated into each frame.
-Seated variants fit the shoulder to their body and retain the seated hand bend.
-Re-running is safe: the original seated arm is retained as its deformation base.
+The corrected sitting2/sleeping2 exports are imported directly by the nap rig;
+their shoulders, arms and layer order must not be adapted from standing artwork.
 """
 from pathlib import Path
 import re
@@ -63,22 +63,3 @@ for filename, dx, dy in [
     svg = replace_path(svg, 'william-arm-right', transform_path(arm, tx=dx, ty=dy))
     path.write_text(svg)
     print('Updated standing vectors:', filename)
-
-for filename, shoulder_y, center_x, arm_top in [
-    ('public/chibi/william-sitting.svg', 122, 100, 133),
-    ('public/chibi/william-sleeping.svg', 121, 100, 132),
-    ('public/chibi/couple-sleeping.svg', 142, 221, 153),
-]:
-    path = Path(filename)
-    # Fit the exported shoulder to the existing 36 x 15 seated shoulder frame.
-    sx, sy = 36 / 35, 15 / 16
-    dx, dy = center_x - 18 - 48 * sx, shoulder_y - 112.5 * sy
-    svg = replace_path(path.read_text(), 'william-bare-shoulders', transform_path(shoulder, sx, sy, dx, dy))
-    # Standing exports label screen-right "arm-right"; seated exports label
-    # that same side "arm-left". Preserve its bent hand and apply the fit edit.
-    arm_left = center_x + 10.333
-    svg = replace_path(svg, 'william-arm-left', deform=lambda d: transform_path(
-        d, .96078, 1.0204, arm_left * (1 - .96078), arm_top * (1 - 1.0204) - 1,
-    ))
-    path.write_text(svg)
-    print('Updated seated vectors:', filename)

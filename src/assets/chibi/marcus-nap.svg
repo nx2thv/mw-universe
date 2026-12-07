@@ -81,17 +81,19 @@
               <path id="marcus-nap-standing-marcus-mouth-normal-shape" d="M130.2 130.8C133.4 130.267 136.6 130.267 139.8 130.8" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
             </g>
           </g>
-          <g id="marcus-nap-standing-marcus-face-kiss" transform="matrix(0.98480316 -0.17364662 0.17365680 0.98483534 -47.63890215 18.26008767)">
-            <g id="marcus-nap-standing-marcus-eyes-closed">
-              <g id="marcus-nap-standing-marcus-closed-eye-left">
-                <path id="marcus-nap-standing-marcus-closed-eye-left-shape" d="M138.967 119.686C143.601 116.441 147.54 117.136 150.784 121.77" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
+          <g data-kiss-direction="true">
+            <g id="marcus-nap-standing-marcus-face-kiss" transform="matrix(0.98480316 -0.17364662 0.17365680 0.98483534 -47.63890215 18.26008767)">
+              <g id="marcus-nap-standing-marcus-eyes-closed">
+                <g id="marcus-nap-standing-marcus-closed-eye-left">
+                  <path id="marcus-nap-standing-marcus-closed-eye-left-shape" d="M138.967 119.686C143.601 116.441 147.54 117.136 150.784 121.77" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
+                </g>
+                <g id="marcus-nap-standing-marcus-closed-eye-right">
+                  <path id="marcus-nap-standing-marcus-closed-eye-right-shape" d="M175.405 126.111C180.039 122.866 183.978 123.561 187.222 128.195" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
+                </g>
               </g>
-              <g id="marcus-nap-standing-marcus-closed-eye-right">
-                <path id="marcus-nap-standing-marcus-closed-eye-right-shape" d="M175.405 126.111C180.039 122.866 183.978 123.561 187.222 128.195" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#42332E" />
+              <g id="marcus-nap-standing-marcus-mouth-kiss">
+                <path id="marcus-nap-standing-marcus-mouth-kiss-shape" d="M160.982 138.799C166.582 137.756 168.822 138.489 167.702 140.999C167.355 142.969 165.212 143.607 161.272 142.912C165.752 144.379 167.104 146.31 165.328 148.704C163.784 149.786 161.814 149.439 159.419 147.662" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A15F5D" />
               </g>
-            </g>
-            <g id="marcus-nap-standing-marcus-mouth-kiss">
-              <path id="marcus-nap-standing-marcus-mouth-kiss-shape" d="M160.982 138.799C166.582 137.756 168.822 138.489 167.702 140.999C167.355 142.969 165.212 143.607 161.272 142.912C165.752 144.379 167.104 146.31 165.328 148.704C163.784 149.786 161.814 149.439 159.419 147.662" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A15F5D" />
             </g>
           </g>
           <g id="marcus-nap-standing-marcus-scars" transform="matrix(1.00000000 0.00000000 0.00000000 1.00000000 0.00000000 0.00000000)" fill="none" stroke-linecap="round" stroke-linejoin="round">

@@ -20,6 +20,8 @@ export const behaviour = {
   encounterWidths: 1.7,
   coupleCooldown: [20, 36],
   joinChance: { william: .9, marcus: .8 },
+  wakeStayChance: .85,
+  awakeSeatDuration: [2, 3],
 } as const;
 
 export function sleepChance(tiredness: number, besideSleepingPartner = false) {
@@ -50,6 +52,7 @@ export type Companion = {
   noticingSleep: boolean;
   sleepDuration: number;
   sleepFatigue: number;
+  waitForPartner: boolean;
 };
 
 export type CoupleEvent = {
@@ -75,18 +78,20 @@ export class ChibiWorld {
   width: number;
   spriteWidth: number;
   private random: () => number;
+  private wakeStayChance: number;
 
-  constructor(width: number, spriteWidth: number, random = Math.random) {
+  constructor(width: number, spriteWidth: number, random = Math.random, options: { wakeStayChance?: number } = {}) {
     this.width = width;
     this.spriteWidth = spriteWidth;
     this.random = random;
+    this.wakeStayChance = options.wakeStayChance ?? behaviour.wakeStayChance;
     const make = (name: Character, x: number): Companion => ({
       name, x: this.bound(x), targetX: this.bound(x), state: "idle", stateTime: 0,
       walkPurpose: "roam", speed: this.between(behaviour.speed), walkDistance: 0,
       tiredness: 0, decisionIn: this.between([2, 6]), cooldown: 5,
       encounterCooldown: 0, sleepCooldown: 0, blinkIn: this.between([2, 5]), blinkFor: 0,
       soloAction: "look", lastSolo: "", soloDuration: 5, noticingSleep: false,
-      sleepDuration: 40, sleepFatigue: 0,
+      sleepDuration: 40, sleepFatigue: 0, waitForPartner: false,
     });
     this.actors = {
       william: make("william", width - 20 - spriteWidth),
@@ -356,6 +361,7 @@ export class ChibiWorld {
           this.enter(actor, "asleep");
           actor.sleepDuration = this.between(behaviour.sleepDuration);
           actor.sleepFatigue = actor.tiredness;
+          actor.waitForPartner = false;
         }
         break;
       case "asleep":
@@ -368,10 +374,19 @@ export class ChibiWorld {
       case "waking":
         if (actor.stateTime >= (actor.name === "marcus" ? 2.6 : 1.6)) {
           this.enter(actor, "awake");
-          actor.decisionIn = this.between([3, 7]);
+          // Roll once per waking, rather than rerolling until he leaves.
+          actor.waitForPartner = this.restingTogether() && partner.state === "asleep"
+            && this.random() < this.wakeStayChance;
+          actor.decisionIn = this.between(behaviour.awakeSeatDuration);
         }
         break;
       case "awake":
+        if (actor.waitForPartner) {
+          if (this.restingTogether() && partner.state === "asleep") break;
+          actor.waitForPartner = false;
+          // Take a moment to straighten up after his partner wakes or leaves.
+          actor.decisionIn = this.between(behaviour.awakeSeatDuration);
+        }
         actor.decisionIn -= dt;
         if (actor.decisionIn <= 0) this.stand(actor);
         break;
