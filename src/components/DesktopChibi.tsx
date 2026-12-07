@@ -18,8 +18,14 @@ export default function DesktopChibi() {
         ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)
         : 0;
       root.style.setProperty("--chibi-viewport-bottom", `${bottom}px`);
-      const editing = document.activeElement?.matches("input, textarea, select, [contenteditable='true']");
-      root.toggleAttribute("data-viewport-obscured", Boolean(editing || (viewport && viewport.scale > 1.05)));
+      const active = document.activeElement;
+      // Dropdown filters keep focus after selection, but do not open a typing
+      // keyboard. Hide only for text entry or zoom on a mobile viewport.
+      const editing = active instanceof HTMLTextAreaElement
+        || (active instanceof HTMLInputElement && ["text", "search", "email", "url", "tel", "number", "password"].includes(active.type))
+        || (active instanceof HTMLElement && active.isContentEditable);
+      const mobile = window.matchMedia("(max-width: 900px)").matches;
+      root.toggleAttribute("data-viewport-obscured", Boolean(mobile && (editing || (viewport && viewport.scale > 1.05))));
     };
     const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updatePosition);
